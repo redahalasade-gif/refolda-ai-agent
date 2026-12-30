@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Refolda Agency — YOUTH AI AGENT OS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-bright: #f5d061;
+      --gold-light: #fff3b0;
+      --obsidian: #05070b;
+    }
+    body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      background-color: #05070b;
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    #bg3dCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .app-layer {
+      position: relative;
+      z-index: 10;
+    }
+    .royal-card {
+      background: linear-gradient(145deg, rgba(13, 17, 24, 0.88), rgba(7, 9, 14, 0.94));
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 14px 38px -10px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(245, 208, 97, 0.12);
+    }
+    .royal-card:hover {
+      border-color: rgba(245, 208, 97, 0.65);
+      box-shadow: 0 18px 45px -10px rgba(212, 175, 55, 0.18), inset 0 1px 0 rgba(245, 208, 97, 0.25);
+    }
+    .r-logo-gold {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #fff3b0 0%, #f5d061 28%, #d4af37 60%, #9a6b0c 88%, #f3e5ab 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 32px rgba(212, 175, 55, 0.48)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.9));
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #f5d061 0%, #d4af37 50%, #a67c00 100%);
+      color: #05070b;
+      font-weight: 800;
+      box-shadow: 0 6px 26px rgba(212, 175, 55, 0.36);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .gold-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(245, 208, 97, 0.48);
+    }
+    .side-nav-btn {
+      border-inline-start: 3px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .side-nav-btn.active {
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.18), transparent);
+      border-inline-start-color: #f5d061;
+      color: #fff3b0;
+    }
+    [dir="rtl"] .side-nav-btn.active {
+      background: linear-gradient(-90deg, rgba(212, 175, 55, 0.18), transparent);
+    }
+
+    /* حركات العرض التقديمي السينمائية */
+    @keyframes presentationZoomOut {
+      0% { opacity: 1; transform: scale(1); filter: blur(0px); }
+      100% { opacity: 0; transform: scale(1.12); filter: blur(10px); }
+    }
+    @keyframes presentationWelcomeIn {
+      0% { opacity: 0; transform: scale(0.84) translateY(28px); filter: blur(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0px); }
+    }
+    @keyframes presentationWelcomeOut {
+      0% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0px); }
+      100% { opacity: 0; transform: scale(1.08) translateY(-24px); filter: blur(8px); }
+    }
+    @keyframes presentationHubIn {
+      0% { opacity: 0; transform: perspective(1000px) rotateX(6deg) translateY(35px) scale(0.96); }
+      100% { opacity: 1; transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1); }
+    }
+    @keyframes cardCascade {
+      0% { opacity: 0; transform: translateY(26px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes goldLineExpand {
+      0% { width: 0%; opacity: 0; }
+      100% { width: 220px; opacity: 1; }
+    }
+    @keyframes progressSweep {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    .anim-landing-exit {
+      animation: presentationZoomOut 0.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .anim-welcome-in {
+      animation: presentationWelcomeIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .anim-welcome-out {
+      animation: presentationWelcomeOut 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .anim-hub-in {
+      animation: presentationHubIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hub-card-item {
+      opacity: 0;
+      animation: cardCascade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .gold-divider-anim {
+      animation: goldLineExpand 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .welcome-progress-bar {
+      animation: progressSweep 4s linear forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-black">
+
+  <!-- خلفية 3D متحركة بالخطوط الذهبية -->
+  <canvas id="bg3dCanvas"></canvas>
+
+  <!-- الشريط العلوي -->
+  <header class="app-layer w-full px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-amber-500/20 bg-black/60 backdrop-blur-xl sticky top-0 z-50">
+    <div class="flex items-center gap-3 cursor-pointer" onclick="goScreen('landing')">
+      <span class="text-3xl font-black r-logo-gold">R</span>
+      <span class="text-sm font-extrabold tracking-widest text-amber-300/95">REFOLDA • YOUTH AI OS</span>
+    </div>
+
+    <!-- أدوات الواجهة الأولى فقط (اللغات الـ 5 + محاكاة) -->
+    <div id="landingTopControls" class="flex items-center gap-2.5">
+      <div class="flex items-center gap-1.5 bg-zinc-900/90 border border-amber-500/35 rounded-xl px-3 py-1.5 text-xs">
+        <span class="text-amber-400">🌐</span>
+        <select id="langSelect" onchange="changeLang(this.value)" class="bg-transparent text-amber-100 focus:outline-none cursor-pointer">
+          <option value="ar" class="bg-zinc-950">العربية</option>
+          <option value="en" class="bg-zinc-950">English</option>
+          <option value="ku" class="bg-zinc-950">کوردی</option>
+          <option value="fr" class="bg-zinc-950">Français</option>
+          <option value="tr" class="bg-zinc-950">Türkçe</option>
+        </select>
+      </div>
+
+      <button id="simToggleBtn" onclick="toggleSimulation()" class="flex items-center gap-2 bg-zinc-900/90 border border-amber-500/35 hover:border-amber-400 rounded-xl px-3.5 py-1.5 text-xs transition">
+        <span id="simCheck" class="w-4 h-4 rounded flex items-center justify-center border border-amber-400/60 text-[11px] font-black"></span>
+        <span data-i18n="sim" class="text-amber-100">محاكاة</span>
+      </button>
+    </div>
+
+    <!-- أدوات ما بعد الدخول -->
+    <div id="innerTopControls" class="hidden flex items-center gap-2.5">
+      <button id="btnYouthAccount" onclick="openAccountModal('youth')" class="hidden flex items-center gap-1.5 bg-amber-500/15 border border-amber-400/50 hover:bg-amber-500/25 text-amber-200 rounded-xl px-3.5 py-1.5 text-xs font-bold transition">
+        <span>👤</span>
+        <span data-i18n="my_account">حسابي</span>
+      </button>
+
+      <button id="btnCompanyAccount" onclick="openAccountModal('company')" class="hidden flex items-center gap-1.5 bg-amber-500/15 border border-amber-400/50 hover:bg-amber-500/25 text-amber-200 rounded-xl px-3.5 py-1.5 text-xs font-bold transition">
+        <span>🏢</span>
+        <span data-i18n="company_account">حساب الشركة</span>
+      </button>
+
+      <button id="btnBackToHub" onclick="goScreen('hub')" data-i18n="back_to_portals" class="bg-zinc-900/90 hover:bg-zinc-800 border border-amber-500/35 text-amber-200 rounded-xl px-4 py-1.5 text-xs font-bold transition">
+        رجوع إلى البوابات
+      </button>
+    </div>
+  </header>
+
+  <!-- 1. الواجهة الرئيسية الأولى -->
+  <main id="screen-landing" class="app-layer min-h-[86vh] flex flex-col items-center justify-center px-4 text-center">
+    <div class="mb-8 select-none">
+      <div class="text-[180px] md:text-[235px] font-black leading-none r-logo-gold">R</div>
+    </div>
+
+    <button onclick="enterPlatform()" data-i18n="enter" class="gold-btn px-16 py-4 rounded-2xl text-xl tracking-wide">
+      ادخل
+    </button>
+
+    <div id="apiWarningBanner" data-i18n="api_warning" class="hidden mt-10 max-w-md bg-amber-500/10 border border-amber-500/40 text-amber-200 text-xs rounded-xl p-3">
+      ⚠️ تنبيه: أدخل مفتاح GEMINI_API_KEY من بوابة الإدارة لتفعيل الذكاء الاصطناعي والبحث الحي.
+    </div>
+  </main>
+
+  <!-- 1.5 شاشة الترحيب الانتقالية (4 ثوانٍ) -->
+  <section id="screen-welcome" class="app-layer hidden min-h-[86vh] flex flex-col items-center justify-center px-4 text-center">
+    <div class="max-w-2xl mx-auto space-y-6">
+      <div class="text-7xl md:text-8xl font-black r-logo-gold leading-none">R</div>
+      <h1 data-i18n="welcome_refolda" class="text-3xl md:text-5xl font-black text-white tracking-wide drop-shadow-[0_4px_24px_rgba(212,175,55,0.35)]">
+        مرحباً بك في وكالة رفولدا
+      </h1>
+      <div class="h-0.5 bg-gradient-to-r from-transparent via-amber-400 to-transparent mx-auto gold-divider-anim"></div>
+      <p data-i18n="welcome_sub" class="text-sm md:text-base text-amber-200/85 font-semibold">
+        منظومة الذكاء الاصطناعي لتأهيل الشباب وحل مشكلات المؤسسات
+      </p>
+      <div class="w-56 h-1 bg-zinc-800/80 rounded-full overflow-hidden mx-auto mt-6">
+        <div id="welcomeProgressFill" class="h-full bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-500"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. شاشة اختيار البوابات الأربع -->
+  <section id="screen-hub" class="app-layer hidden max-w-5xl mx-auto px-4 py-12">
+    <div class="text-center mb-10">
+      <h2 class="text-2xl md:text-3xl font-black text-amber-200 mb-2" data-i18n="choose_portal">اختر البوابة للدخول إلى المنظومة</h2>
+      <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-amber-400 to-transparent mx-auto"></div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <!-- الخيار 1: الشباب -->
+      <div onclick="openPortal('youth')" style="animation-delay: 0.05s" class="hub-card-item royal-card rounded-2xl p-7 cursor-pointer transition group">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-3xl">🎓</span>
+          <span class="text-[11px] text-amber-400/80 font-bold">01</span>
+        </div>
+        <h3 class="text-xl font-bold text-amber-300 group-hover:text-white transition" data-i18n="portal_youth">بوابة الشباب</h3>
+        <p class="text-xs text-zinc-300/80 mt-2 leading-relaxed" data-i18n="portal_youth_desc">التقييم والتدريب الذكي، استخراج المؤهلات والـ CV، الدورات التدريبية، فرص العمل، ونافذة "مهم" الحية.</p>
+      </div>
+
+      <!-- الخيار 2: الشركات والمحلات -->
+      <div onclick="openPortal('company')" style="animation-delay: 0.14s" class="hub-card-item royal-card rounded-2xl p-7 cursor-pointer transition group">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-3xl">🏢</span>
+          <span class="text-[11px] text-amber-400/80 font-bold">02</span>
+        </div>
+        <h3 class="text-xl font-bold text-amber-300 group-hover:text-white transition" data-i18n="portal_company">بوابة الشركات والمؤسسات والمحلات</h3>
+        <p class="text-xs text-zinc-300/80 mt-2 leading-relaxed" data-i18n="portal_company_desc">طرح المشكلات للتشخيص وبناء الفرق الذكية، استقطاب الكفاءات السريعة، وغرفة الحلول للصفقات.</p>
+      </div>
+
+      <!-- الخيار 3: المدربون وأصحاب الكورسات -->
+      <div onclick="openPortal('trainer')" style="animation-delay: 0.23s" class="hub-card-item royal-card rounded-2xl p-7 cursor-pointer transition group">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-3xl">👨‍🏫</span>
+          <span class="text-[11px] text-amber-400/80 font-bold">03</span>
+        </div>
+        <h3 class="text-xl font-bold text-amber-300 group-hover:text-white transition" data-i18n="portal_trainer">بوابة المدربين وأصحاب الكورسات</h3>
+        <p class="text-xs text-zinc-300/80 mt-2 leading-relaxed" data-i18n="portal_trainer_desc">رفع الدورات المهارية وربط قنوات المحتوى والفيديوهات ومتابعة المسجلين.</p>
+      </div>
+
+      <!-- الخيار 4: إدارة الوكالة -->
+      <div id="adminPortalCard" onclick="openPortal('admin')" style="animation-delay: 0.32s" class="hub-card-item royal-card rounded-2xl p-7 cursor-pointer transition group">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-3xl">🛡️</span>
+          <span data-i18n="staff_only_badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300">لموظفي الوكالة فقط</span>
+        </div>
+        <h3 class="text-xl font-bold text-amber-300 group-hover:text-white transition" data-i18n="portal_admin">بوابة إدارة الوكالة</h3>
+        <p class="text-xs text-zinc-300/80 mt-2 leading-relaxed" data-i18n="portal_admin_desc">غرفة الإشراف الإداري لتدقيق الصفقات والدورات، أكواد الشركات، وإعدادات الذكاء الاصطناعي.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. بوابة الشباب -->
+  <section id="screen-youth" class="app-layer hidden max-w-6xl mx-auto px-4 py-8">
+    <h2 class="text-2xl font-black text-amber-300 mb-6" data-i18n="youth_portal_heading">🎓 بوابة تأهيل وتوظيف الشباب</h2>
+
+    <!-- مربع التسجيل -->
+    <div id="youthAuthBox" class="royal-card rounded-2xl p-6 max-w-2xl mx-auto">
+      <h3 class="font-bold text-base text-amber-200 mb-1" data-i18n="youth_auth_title">تسجيل الدخول أو إنشاء ملف جديد</h3>
+      <p class="text-xs text-zinc-300/80 mb-4" data-i18n="youth_auth_sub">أدخل اسمك وبريدك الإلكتروني لتفعيل حسابك والوصول لجميع خدمات الوكالة.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <input id="youthNameInput" type="text" data-i18n-ph="ph_full_name" placeholder="الاسم الكامل" class="bg-zinc-950/90 border border-amber-500/30 rounded-xl px-3.5 py-2.5 text-sm focus:border-amber-400 focus:outline-none" />
+        <input id="youthEmailInput" type="email" data-i18n-ph="ph_email" placeholder="البريد الإلكتروني" class="bg-zinc-950/90 border border-amber-500/30 rounded-xl px-3.5 py-2.5 text-sm focus:border-amber-400 focus:outline-none" />
+        <button onclick="registerYouth()" data-i18n="btn_activate_profile" class="gold-btn rounded-xl px-4 py-2.5 text-sm">دخول وتفعيل الملف</button>
+      </div>
+    </div>
+
+    <!-- مساحة عمل الشاب -->
+    <div id="youthWorkspace" class="hidden grid grid-cols-1 sm:grid-cols-4 gap-6">
+      <aside class="royal-card rounded-2xl p-3 h-fit space-y-1.5">
+        <button onclick="switchYouthTab('assess', this)" data-i18n="ytab_assess" class="side-nav-btn active w-full px-3.5 py-3 rounded-xl text-xs font-bold text-start">
+          1. التقييم والتدريب الذكي
+        </button>
+        <button onclick="switchYouthTab('courses', this)" data-i18n="ytab_courses" class="side-nav-btn w-full px-3.5 py-3 rounded-xl text-xs font-bold text-zinc-300 hover:text-white text-start">
+          2. الدورات التدريبية
+        </button>
+        <button onclick="switchYouthTab('jobs', this)" data-i18n="ytab_jobs" class="side-nav-btn w-full px-3.5 py-3 rounded-xl text-xs font-bold text-zinc-300 hover:text-white text-start">
+          3. فرص العمل
+        </button>
+        <button onclick="switchYouthTab('important', this)" data-i18n="ytab_important" class="side-nav-btn w-full px-3.5 py-3 rounded-xl text-xs font-bold text-amber-300 hover:text-white text-start">
+          4. نافذة "مهم" 🔥
+        </button>
+        <button onclick="switchYouthTab('cv', this)" data-i18n="ytab_cv" class="side-nav-btn w-full px-3.5 py-3 rounded-xl text-xs font-bold text-zinc-300 hover:text-white text-start">
+          5. المؤهلات (CV)
+        </button>
+      </aside>
+
+      <div class="sm:col-span-3">
+        <!-- 1. التقييم والتدريب الذكي -->
+        <div id="youth-tab-assess" class="royal-card rounded-2xl p-6 space-y-4">
+          <h3 class="text-lg font-bold text-amber-300" data-i18n="assess_title">🤖 التقييم والتدريب الذكي</h3>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs text-zinc-300 mb-1" data-i18n="lbl_current_skills">مهاراتك الحالية</label>
+              <input id="assessCurrentSkills" type="text" data-i18n-ph="ph_current_skills" placeholder="مثال: Excel و Word، أو Python، أو محاسبة ومبيعات..." class="w-full bg-zinc-950/90 border border-amber-500/30 rounded-xl px-4 py-3 text-sm focus:border-amber-400 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-300 mb-1" data-i18n="lbl_target_goal">الوظيفة التي تطمح لها</label>
+              <input id="assessTargetGoal" type="text" data-i18n-ph="ph_target_goal" placeholder="مثال: محاسب، كاشير، محلل بيانات، مطور ذكاء اصطناعي..." class="w-full bg-zinc-950/90 border border-amber-500/30 rounded-xl px-4 py-3 text-sm focus:border-amber-400 focus:outline-none" />
+            </div>
+            <button onclick="runYouthAssessment()" id="btnRunAssess" data-i18n="btn_run_assess" class="gold-btn w-full py-3 rounded-xl text-sm">
+              تحليل بالذكاء الاصطناعي وتحديد الخطة والدورات المناسبة
+            </button>
+          </div>
+
+          <div id="assessmentPlanBox" class="hidden bg-zinc-950/90 border border-amber-500/30 rounded-xl p-4 space-y-2">
+            <p class="text-xs text-amber-300 font-bold"><span data-i18n="lbl_recommended_track">الخطة التدريبية المقترحة لك:</span> <span id="planTrackText" class="text-white"></span></p>
+            <div class="text-xs text-zinc-300">
+              <b data-i18n="lbl_matching_courses">الدورات المناسبة من وكالتنا:</b>
+              <ul id="planCoursesList" class="list-disc list-inside mt-1 text-amber-200 space-y-1"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. الدورات التدريبية -->
+        <div id="youth-tab-courses" class="hidden royal-card rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-amber-300 mb-4" data-i18n="courses_title">📚 الدورات التدريبية المعتمدة في الوكالة</h3>
+          <div id="youthCoursesContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- 3. فرص العمل -->
+        <div id="youth-tab-jobs" class="hidden royal-card rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-amber-300 mb-4" data-i18n="jobs_title">💼 فرص العمل واحتياجات الشركات المتاحة</h3>
+          <div id="youthOpenJobsContainer" class="space-y-3"></div>
+        </div>
+
+        <!-- 4. نافذة "مهم" -->
+        <div id="youth-tab-important" class="hidden royal-card rounded-2xl p-6 space-y-4">
+          <h3 class="text-lg font-bold text-amber-300" data-i18n="important_title">🔥 نافذة "مهم" — الفرص والمؤتمرات والمسابقات</h3>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input id="feedInterestInput" type="text" data-i18n-ph="ph_feed_interest" placeholder="اكتب اهتماماتك هنا (مثلاً: الذكاء الاصطناعي، البرمجة، المحاسبة، مسابقات دبي...)" class="flex-1 bg-zinc-950/90 border border-amber-500/30 rounded-xl px-4 py-2.5 text-xs focus:border-amber-400 focus:outline-none" />
+            <button onclick="fetchLiveFeed()" id="btnFetchFeed" data-i18n="btn_fetch_feed" class="gold-btn px-5 py-2.5 rounded-xl text-xs whitespace-nowrap">جلب الفرص أونلاين الآن</button>
+          </div>
+          <div id="liveFeedResult" data-i18n="feed_default_msg" class="bg-zinc-950/90 border border-amber-500/20 rounded-xl p-4 text-xs leading-relaxed text-zinc-200 whitespace-pre-line min-h-[180px]">
+            اكتب اهتماماتك واضغط "جلب الفرص أونلاين الآن" ليعرض لك الذكاء الاصطناعي أحدث المسابقات، المؤتمرات، وروابط البث المباشر المناسبة لمجالك.
+          </div>
+        </div>
+
+        <!-- 5. المؤهلات (CV) -->
+        <div id="youth-tab-cv" class="hidden royal-card rounded-2xl p-6 space-y-4">
+          <div class="flex justify-between items-center border-b border-amber-500/20 pb-3">
+            <div>
+              <h3 class="text-lg font-bold text-amber-300" data-i18n="cv_title">📄 المؤهلات والسيرة الذاتية (CV)</h3>
+              <p id="cvFullName" class="text-sm font-bold text-white mt-0.5">-</p>
+            </div>
+            <span class="text-xs bg-amber-500/15 border border-amber-400/40 text-amber-200 px-3 py-1 rounded-full font-bold">
+              <span data-i18n="lbl_readiness">جاهزية العمل:</span> <b id="cvConfidence">0%</b>
+            </span>
+          </div>
+          <div>
+            <p class="text-xs text-zinc-400 mb-1" data-i18n="lbl_verified_level">المستوى المهني المعتمد:</p>
+            <p id="cvSkillLevel" class="text-sm font-bold text-amber-300">-</p>
+          </div>
+          <div>
+            <p class="text-xs text-zinc-400 mb-2" data-i18n="lbl_verified_skills">المهارات والخبرات المؤكدة:</p>
+            <div id="cvSkillsTags" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div class="bg-zinc-950/90 border border-amber-500/20 rounded-xl p-4">
+            <p class="text-xs text-amber-300 font-bold mb-1" data-i18n="lbl_cv_summary">الملخص المهني الموجه للشركات (CV Summary):</p>
+            <p id="cvSummaryText" data-i18n="cv_default_msg" class="text-xs text-zinc-200 leading-relaxed">أكمل خطوة التقييم والتدريب الذكي ليقوم الوكيل بصياغة سيرتك الذاتية ومؤهلاتك تلقائياً.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. بوابة الشركات والمؤسسات والمحلات -->
+  <section id="screen-company" class="app-layer hidden max-w-6xl mx-auto px-4 py-8">
+    <h2 class="text-2xl font-black text-amber-300 mb-6" data-i18n="comp_portal_heading">🏢 بوابة الشركات والمؤسسات والمحلات</h2>
+
+    <div id="companyLoginBox" class="royal-card rounded-2xl p-6 max-w-md mx-auto space-y-4">
+      <h3 class="font-bold text-base text-amber-200" data-i18n="comp_login_title">دخول الشركات والمحلات المتعاقدة</h3>
+      <p class="text-xs text-zinc-300/80" data-i18n="comp_login_sub">أدخل اسم المؤسسة ورمز الدخول المعتمد (للتجربة: DXB-2026).</p>
+      <input id="compNameInput" type="text" value="شركة النخيل للتجارة والصناعة" data-i18n-ph="ph_comp_name" placeholder="اسم الشركة أو المحل" class="w-full bg-zinc-950/90 border border-amber-500/30 rounded-xl px-3.5 py-2.5 text-sm" />
+      <input id="compCodeInput" type="text" value="DXB-2026" data-i18n-ph="ph_comp_code" placeholder="رمز الدخول" class="w-full bg-zinc-950/90 border border-amber-500/30 rounded-xl px-3.5 py-2.5 text-sm" />
+      <button onclick="loginCompany()" data-i18n="btn_comp_login" class="gold-btn w-full py-3 rounded-xl text-sm">دخول لبوابة المؤسسة</button>
+    </div>
+
+    <div id="companyWorkspace" class="hidden space-y-5">
+      <div class="royal-card rounded-2xl px-6 py-4 border-inline-start-4 border-amber-400">
+        <h3 class="text-lg font-extrabold text-white"><span data-i18n="welcome_company_prefix">مرحباً بكم:</span> <span id="activeCompanyTitle" class="text-amber-300"></span></h3>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-6">
+        <aside class="royal-card rounded-2xl p-3 h-fit space-y-1.5">
+          <button onclick="switchCompanyTab('solver', this)" data-i18n="ctab_solver" class="side-nav-btn active w-full px-3.5 py-3 rounded-xl text-xs font-bold text-start">
+            1. ما هي مشكلتك أو كيف ممكن أساعدك؟
+          </button>
+          <button onclick="switchCompanyTab('talent', this)" data-i18n="ctab_talent" class="side-nav-btn w-full px-3.5 py-3 rounded-xl text-xs font-bold text-zinc-300 hover:text-white text-start">
+            2. استقطاب الكفاءات السريعة
+          </button>
+          <button onclick="switchCompanyTab('deals', this)" data-i18n="ctab_deals" class="side-nav-btn w-full px-3.5 py-3 rounded-xl text-xs font-bold text-zinc-300 hover:text-white text-start">
+            3. غرفة الحلول للصفقات
+          </button>
+        </aside>
+
+        <div class="sm:col-span-3">
+          <div id="comp-tab-solver" class="royal-card rounded-2xl p-6 space-y-4">
+            <h4 class="text-lg font-bold text-amber-300" data-i18n="solver_title">🧠 ما هي مشكلتك أو كيف ممكن أساعدك؟</h4>
+            <p class="text-xs text-zinc-300/80" data-i18n="solver_sub">اشرح التحدي الإداري أو التقني أو التشغيلي الذي تواجهه، وسيقوم وكيل الذكاء الاصطناعي بتشخيصه واقتراح الحل والفريق المناسب.</p>
+            <textarea id="problemDescInput" rows="4" data-i18n-ph="ph_problem_desc" placeholder="اكتب تفاصيل المشكلة هنا..." class="w-full bg-zinc-950/90 border border-amber-500/30 rounded-xl p-3.5 text-sm focus:border-amber-400 focus:outline-none"></textarea>
+            <button onclick="submitCompanyProblem('problem_solver')" id="btnSubmitProblem" data-i18n="btn_submit_problem" class="gold-btn px-6 py-3 rounded-xl text-sm">تحليل المشكلة وبناء الحل</button>
+            <div id="problemSubmitFeedback" class="hidden bg-amber-500/10 border border-amber-400/40 rounded-xl p-4 text-xs text-amber-200 leading-relaxed"></div>
+          </div>
+
+          <div id="comp-tab-talent" class="hidden royal-card rounded-2xl p-6 space-y-4">
+            <h4 class="text-lg font-bold text-amber-300" data-i18n="talent_title">⚡ استقطاب الكفاءات السريعة</h4>
+            <p class="text-xs text-zinc-300/80" data-i18n="talent_sub">حدد المواصفات المطلوبة للموظف (مثلاً: كاشير يجيد Excel، محاسب، مبرمج...) ليتم ترشيح أفضل الشباب المؤهلين فوراً.</p>
+            <textarea id="quickTalentInput" rows="4" data-i18n-ph="ph_quick_talent" placeholder="اكتب مواصفات الكفاءة المطلوبة..." class="w-full bg-zinc-950/90 border border-amber-500/30 rounded-xl p-3.5 text-sm focus:border-amber-400 focus:outline-none"></textarea>
+            <button onclick="submitCompanyProblem('quick_talent')" id="btnSubmitTalent" data-i18n="btn_submit_talent" class="gold-btn px-6 py-3 rounded-xl text-sm">مطابقة المرشحين وإرسال الطلب</button>
+          </div>
+
+          <div id="comp-tab-deals" class="hidden royal-card rounded-2xl p-6 space-y-4">
+            <h4 class="text-lg font-bold text-amber-300" data-i18n="deals_room_title">📑 غرفة الحلول للصفقات</h4>
+            <div id="companyDealsList" class="space-y-4"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. بوابة المدربين وأصحاب الكورسات -->
+  <section id="screen-trainer" class="app-layer hidden max-w-6xl mx-auto px-4 py-8">
+    <h2 class="text-2xl font-black text-amber-300 mb-6" data-i18n="trainer_portal_heading">👨‍🏫 بوابة المدربين وأصحاب الكورسات</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-4 gap-6">
+      <aside class="royal-card rounded-2xl p-3 h-fit space-y-1.5">
+        <button onclick="switchTrainerTab('add', this)" data-i18n="ttab_add" class="side-nav-btn active w-full px-3.5 py-3 rounded-xl text-xs font-bold text-start">
+          1. إضافة دورة مهارية
+        </button>
+        <button onclick="switchTrainerTab('list', this)" data-i18n="ttab_list" class="side-nav-btn w-full px-3.5 py-3 rounded-xl text-xs font-bold text-zinc-300 hover:text-white text-start">
+          2. الدورات المرفوعة والمسجلون
+        </button>
+      </aside>
+
+      <div class="sm:col-span-3">
+        <div id="trainer-tab-add" class="royal-card rounded-2xl p-6 space-y-3.5">
+          <h3 class="text-lg font-bold text-amber-300" data-i18n="add_course_title">➕ إضافة دورة مهارية ورفع محتواها</h3>
+          <input id="trainerEmailInput" type="email" data-i18n-ph="ph_trainer_email" placeholder="البريد الإلكتروني للمدرب" class="w-full bg-zinc-950/90 border border-amber-500/30 rounded-xl px-4 py-2.5 text-xs" />
+          <input id="courseTitleInput" type="text" data-i18n-ph="ph_course_title" placeholder="عنوان الدورة التدريبية" class="w-full bg-zinc-950/90 border border-amber-500/30 rounded-xl px-4 py-2.5 text-xs" />
+          <select id="courseCategorySelect" onchange="toggleCustomCat(this.value)" class="w-full bg-zinc-950/90 border border-amber-500/30 rounded-xl px-4 py-2.5 text-xs">
+            <option value="أتمتة وذكاء اصطناعي" data-i18n="cat_ai">أتمتة وذكاء اصطناعي</option>
+            <option value="أمن سيبراني" data-i18n="cat_cyber">أمن سيبراني</option>
+            <option value="لغات وتواصل" data-i18n="cat_lang">لغات وتواصل</option>
+            <option value="تأهيل إداري" data-i18n="cat_admin">تأهيل إداري (Excel / Office)</option>
+            <option value="أخرى" data-i18n="cat_other">أخرى (إضافة تصنيف جديد للتدقيق)</option>
+          </select>
+          <input id="courseCustomCatInput" type="text" data-i18n-ph="ph_custom_cat" placeholder="اكتب اسم التصنيف الجديد..." class="hidden w-full bg-zinc-950/90 border border-amber-400 rounded-xl px-4 py-2.5 text-xs" />
+          <input id="coursePriceInput" type="text" data-i18n-ph="ph_course_price" placeholder="رسوم الدورة (مثلاً: مجاني أو $35)" class="w-full bg-zinc-950/90 border border-amber-500/30 rounded-xl px-4 py-2.5 text-xs" />
+
+          <div class="bg-zinc-950/90 border border-amber-500/25 rounded-xl p-3.5 space-y-2">
+            <label class="block text-xs font-bold text-amber-300" data-i18n="lbl_course_upload">📺 رابط القناة / المنصة أو رفع ملف/فيديو الدورة:</label>
+            <input id="courseUrlInput" type="url" data-i18n-ph="ph_course_url" placeholder="الصق رابط قناتك أو قائمة التشغيل (YouTube / Drive / Telegram)..." class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-xs" />
+            <div class="flex items-center justify-between gap-2 text-[11px] text-zinc-400">
+              <span data-i18n="lbl_choose_file">أو اختر ملف/فيديو من جهازك:</span>
+              <input id="courseFileInput" type="file" onchange="handleCourseFileSelect(this)" class="text-xs text-amber-200" />
+            </div>
+          </div>
+
+          <button onclick="addTrainerCourse()" data-i18n="btn_submit_course" class="gold-btn w-full py-3 rounded-xl text-sm">رفع الدورة لاعتماد غرفة الإشراف الإداري</button>
+        </div>
+
+        <div id="trainer-tab-list" class="hidden royal-card rounded-2xl p-6">
+          <h3 class="text-lg font-bold text-amber-300 mb-4" data-i18n="trainer_courses_title">📊 الدورات المرفوعة وعدد المسجلين</h3>
+          <div id="trainerCoursesList" class="space-y-3 text-xs"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. بوابة إدارة الوكالة -->
+  <section id="screen-admin" class="app-layer hidden max-w-6xl mx-auto px-4 py-8">
+    <h2 class="text-2xl font-black text-amber-300 mb-6" data-i18n="admin_portal_heading">🛡️ مركز القيادة والإشراف الإداري</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-4 gap-6">
+      <aside class="royal-card rounded-2xl p-3 h-fit space-y-1.5">
+        <button onclick="switchAdminTab('supervision', this)" data-i18n="atab_supervision" class="side-nav-btn active w-full px-3.5 py-3 rounded-xl text-xs font-bold text-start">
+          1. غرفة الإشراف الإداري
+        </button>
+        <button onclick="switchAdminTab('codes', this)" data-i18n="atab_codes" class="side-nav-btn w-full px-3.5 py-3 rounded-xl text-xs font-bold text-zinc-300 hover:text-white text-start">
+          2. أكواد الشركات والمستخدمون
+        </button>
+        <button onclick="switchAdminTab('api', this)" data-i18n="atab_api" class="side-nav-btn w-full px-3.5 py-3 rounded-xl text-xs font-bold text-zinc-300 hover:text-white text-start">
+          3. إعدادات الـ API والفعاليات والتقارير
+        </button>
+      </aside>
+
+      <div class="sm:col-span-3">
+        <div id="admin-tab-supervision" class="royal-card rounded-2xl p-6 space-y-5">
+          <div class="flex flex-wrap gap-2.5 border-b border-amber-500/20 pb-4">
+            <button onclick="switchSupervisionSub('deals')" id="btnSubDeals" data-i18n="sub_audit_deals" class="gold-btn px-4 py-2 rounded-xl text-xs">
+              تدقيق الصفقات
+            </button>
+            <button onclick="switchSupervisionSub('courses')" id="btnSubCourses" data-i18n="sub_audit_courses" class="bg-zinc-900 border border-amber-500/30 text-amber-200 px-4 py-2 rounded-xl text-xs font-bold">
+              تدقيق إضافة الدورات
+            </button>
+          </div>
+
+          <div id="sub-supervision-deals" class="space-y-4">
+            <h4 class="text-sm font-bold text-amber-300" data-i18n="audit_deals_heading">🔍 صفقات الشركات بانتظار تدقيق وتسعير الإدارة</h4>
+            <div id="adminDealsList" class="space-y-3"></div>
+          </div>
+
+          <div id="sub-supervision-courses" class="hidden space-y-4">
+            <h4 class="text-sm font-bold text-amber-300" data-i18n="audit_courses_heading">📚 الدورات المرفوعة بانتظار الموافقة والنشر</h4>
+            <div id="adminCoursesList" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <div id="admin-tab-codes" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="royal-card rounded-2xl p-5 space-y-3">
+            <h3 class="font-bold text-amber-300 text-sm" data-i18n="gen_code_title">🔑 توليد كود دخول جديد لشركة أو محل</h3>
+            <input id="newCompanyCodeName" type="text" data-i18n-ph="ph_comp_name" placeholder="اسم الشركة أو المحل" class="w-full bg-zinc-950/90 border border-amber-500/30 rounded-xl px-3 py-2 text-xs" />
+            <button onclick="generateCompanyCode()" data-i18n="btn_gen_code" class="gold-btn px-4 py-2 rounded-xl text-xs">توليد وحفظ الكود</button>
+            <div id="adminCodesList" class="space-y-2 pt-2"></div>
+          </div>
+
+          <div class="royal-card rounded-2xl p-5">
+            <h3 class="font-bold text-amber-300 text-sm mb-3" data-i18n="registered_youth_title">👥 الشباب المسجلون ومؤهلاتهم</h3>
+            <div id="adminYouthList" class="space-y-2 max-h-80 overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <div id="admin-tab-api" class="hidden space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="royal-card rounded-2xl p-5 space-y-3">
+              <h3 class="font-bold text-amber-300 text-sm" data-i18n="api_config_title">⚙️ ربط مفتاح الذكاء الاصطناعي (Gemini API Key)</h3>
+              <input id="apiKeyInput" type="password" placeholder="AIzaSy..." class="w-full bg-zinc-950/90 border border-amber-500/30 rounded-xl px-3 py-2 text-xs" />
+              <button onclick="saveApiKey()" data-i18n="btn_save_api" class="gold-btn px-4 py-2 rounded-xl text-xs">حفظ وتفعيل المفتاح</button>
+            </div>
+
+            <div class="royal-card rounded-2xl p-5 space-y-2.5">
+              <h3 class="font-bold text-amber-300 text-sm" data-i18n="publish_event_title">📢 نشر فعالية أو مؤتمر في نافذة "مهم"</h3>
+              <input id="eventTitleInput" type="text" data-i18n-ph="ph_event_title" placeholder="عنوان المؤتمر أو المسابقة" class="w-full bg-zinc-950/90 border border-amber-500/30 rounded-xl px-3 py-1.5 text-xs" />
+              <input id="eventCatInput" type="text" data-i18n-ph="ph_event_cat" placeholder="المجال (مثلاً: ذكاء اصطناعي، محاسبة...)" class="w-full bg-zinc-950/90 border border-amber-500/30 rounded-xl px-3 py-1.5 text-xs" />
+              <input id="eventTimeInput" type="text" data-i18n-ph="ph_event_time" placeholder="الوقت (مثلاً: بث مباشر بعد ساعة)" class="w-full bg-zinc-950/90 border border-amber-500/30 rounded-xl px-3 py-1.5 text-xs" />
+              <input id="eventLinkInput" type="url" data-i18n-ph="ph_event_link" placeholder="رابط البث المباشر أو التسجيل" class="w-full bg-zinc-950/90 border border-amber-500/30 rounded-xl px-3 py-1.5 text-xs" />
+              <button onclick="addAgencyEvent()" data-i18n="btn_publish_event" class="gold-btn px-4 py-2 rounded-xl text-xs w-full">نشر الفعالية للشباب</button>
+            </div>
+          </div>
+
+          <div class="royal-card rounded-2xl p-5 space-y-3">
+            <div class="flex justify-between items-center">
+              <h3 class="font-bold text-amber-300 text-sm" data-i18n="market_report_title">📊 تقرير ذكاء سوق العمل (Workforce Intelligence)</h3>
+              <button onclick="generateMarketReport()" id="btnGenReport" data-i18n="btn_gen_report" class="gold-btn px-4 py-1.5 rounded-xl text-xs">توليد التقرير بالذكاء الاصطناعي</button>
+            </div>
+            <div id="marketReportOutput" data-i18n="report_default_msg" class="bg-zinc-950/90 border border-amber-500/20 rounded-xl p-4 text-xs text-zinc-200 whitespace-pre-line min-h-[130px]">
+              اضغط على "توليد التقرير" ليحلل الذكاء الاصطناعي بيانات المواهب وطلبات الشركات ويصدر التقرير التنفيذي...
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- نافذة منبثقة لحساب الشباب / حساب الشركة -->
+  <div id="accountModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="royal-card rounded-2xl p-6 max-w-md w-full space-y-4 border border-amber-400/50">
+      <div class="flex justify-between items-center border-b border-amber-500/20 pb-3">
+        <h3 id="modalAccountTitle" class="font-extrabold text-amber-300 text-base">تفاصيل الحساب</h3>
+        <button onclick="closeAccountModal()" class="text-zinc-400 hover:text-white text-lg font-bold">✕</button>
+      </div>
+      <div id="modalAccountBody" class="text-xs text-zinc-200 space-y-2.5 leading-relaxed"></div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btnLogoutAccount" data-i18n="btn_logout" class="bg-rose-600/80 hover:bg-rose-600 text-white px-4 py-2 rounded-xl text-xs font-bold">تسجيل خروج</button>
+        <button onclick="closeAccountModal()" data-i18n="btn_close" class="gold-btn px-4 py-2 rounded-xl text-xs">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. محرك خلفية 3D بالخطوط الذهبية المتحركة
+    // ==========================================
+    (function init3DGoldBackground() {
+      const canvas = document.getElementById('bg3dCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+      let mouseX = 0, mouseY = 0;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / width - 0.5) * 40;
+        mouseY = (e.clientY / height - 0.5) * 30;
+      });
+
+      const particles = Array.from({ length: 55 }, () => ({
+        x: (Math.random() - 0.5) * 1600,
+        y: (Math.random() - 0.5) * 900,
+        z: Math.random() * 1000 + 100,
+        size: Math.random() * 2.2 + 0.8
+      }));
+
+      const rays = Array.from({ length: 14 }, (_, i) => ({
+        angle: (i / 14) * Math.PI * 2,
+        speed: 0.0012 + (i % 3) * 0.0005,
+        length: 650 + (i % 4) * 220,
+        alpha: 0.14 + (i % 3) * 0.08
+      }));
+
+      let zOffset = 0;
+
+      function render() {
+        const bgGrad = ctx.createRadialGradient(width * 0.5, height * 0.35, 30, width * 0.5, height * 0.5, Math.max(width, height) * 0.85);
+        bgGrad.addColorStop(0, '#0f1620');
+        bgGrad.addColorStop(0.55, '#070a10');
+        bgGrad.addColorStop(1, '#030407');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        const vx = width * 0.5 + mouseX;
+        const vy = height * 0.44 + mouseY;
+
+        zOffset = (zOffset + 1.4) % 80;
+        ctx.lineWidth = 1;
+        for (let z = 80 - zOffset; z < 950; z += 80) {
+          const scale = 320 / z;
+          const yFloor = vy + 220 * scale;
+          const alpha = Math.max(0, Math.min(0.26, (1 - z / 950) * 0.32));
+          ctx.strokeStyle = `rgba(212, 175, 55, ${alpha})`;
+          ctx.beginPath();
+          ctx.moveTo(0, yFloor);
+          ctx.lineTo(width, yFloor);
+          ctx.stroke();
+        }
+
+        for (let x = -900; x <= 900; x += 180) {
+          const grad = ctx.createLinearGradient(vx, vy, vx + x * 1.4, height);
+          grad.addColorStop(0, 'rgba(245, 208, 97, 0.02)');
+          grad.addColorStop(0.5, 'rgba(212, 175, 55, 0.16)');
+          grad.addColorStop(1, 'rgba(245, 208, 97, 0.32)');
+          ctx.strokeStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(vx, vy);
+          ctx.lineTo(vx + x * 1.5, height);
+          ctx.stroke();
+        }
+
+        rays.forEach((ray) => {
+          ray.angle += ray.speed;
+          const x1 = vx + Math.cos(ray.angle) * 60;
+          const y1 = vy + Math.sin(ray.angle) * 40;
+          const x2 = vx + Math.cos(ray.angle) * ray.length;
+          const y2 = vy + Math.sin(ray.angle) * (ray.length * 0.65);
+
+          const rayGrad = ctx.createLinearGradient(x1, y1, x2, y2);
+          rayGrad.addColorStop(0, 'rgba(255, 243, 176, 0)');
+          rayGrad.addColorStop(0.45, `rgba(245, 208, 97, ${ray.alpha})`);
+          rayGrad.addColorStop(1, 'rgba(212, 175, 55, 0)');
+
+          ctx.strokeStyle = rayGrad;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        });
+
+        particles.forEach((p) => {
+          p.z -= 1.8;
+          if (p.z <= 20) p.z = 1050;
+          const k = 380 / p.z;
+          const px = vx + p.x * k;
+          const py = vy + p.y * k;
+          const radius = Math.max(0.5, p.size * k);
+          const alpha = Math.min(0.85, (1 - p.z / 1050) * 0.9);
+
+          ctx.fillStyle = `rgba(245, 208, 97, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(px, py, radius, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        requestAnimationFrame(render);
+      }
+      render();
+    })();
+
+    // ==========================================
+    // 2. المتغيرات والصوتيات
+    // ==========================================
+    let currentLang = 'ar';
+    let simulationMode = false;
+    let currentYouth = null;
+    let currentCompany = null;
+    let appState = null;
+    let selectedCourseFileName = "";
+
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playClickSound() {
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(680, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(320, audioCtx.currentTime + 0.035);
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.035);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.036);
+      } catch (e) {}
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('button') || e.target.closest('.royal-card[onclick]')) {
+        playClickSound();
+      }
+    });
+
+    // ==========================================
+    // 3. قاموس الترجمة الشامل لـ 5 لغات
+    // ==========================================
+    const i18n = {
+      ar: {
+        dir: 'rtl',
+        enter: 'ادخل',
+        sim: 'محاكاة',
+        welcome_refolda: 'مرحباً بك في وكالة رفولدا',
+        welcome_sub: 'منظومة الذكاء الاصطناعي لتأهيل الشباب وحل مشكلات المؤسسات',
+        api_warning: '⚠️ تنبيه: أدخل مفتاح GEMINI_API_KEY من بوابة الإدارة لتفعيل الذكاء الاصطناعي والبحث الحي.',
+        my_account: 'حسابي',
+        company_account: 'حساب الشركة',
+        back_to_portals: 'رجوع إلى البوابات',
+        home_screen: 'الواجهة الرئيسية',
+        choose_portal: 'اختر البوابة للدخول إلى المنظومة',
+        portal_youth: 'بوابة الشباب',
+        portal_youth_desc: 'التقييم والتدريب الذكي، استخراج المؤهلات والـ CV، الدورات التدريبية، فرص العمل، ونافذة "مهم" الحية.',
+        portal_company: 'بوابة الشركات والمؤسسات والمحلات',
+        portal_company_desc: 'طرح المشكلات للتشخيص وبناء الفرق الذكية، استقطاب الكفاءات السريعة، وغرفة الحلول للصفقات.',
+        portal_trainer: 'بوابة المدربين وأصحاب الكورسات',
+        portal_trainer_desc: 'رفع الدورات المهارية وربط قنوات المحتوى والفيديوهات ومتابعة المسجلين.',
+        portal_admin: 'بوابة إدارة الوكالة',
+        portal_admin_desc: 'غرفة الإشراف الإداري لتدقيق الصفقات والدورات، أكواد الشركات، وإعدادات الذكاء الاصطناعي.',
+        staff_only_badge: 'لموظفي الوكالة فقط',
+        youth_portal_heading: '🎓 بوابة تأهيل وتوظيف الشباب',
+        youth_auth_title: 'تسجيل الدخول أو إنشاء ملف جديد',
+        youth_auth_sub: 'أدخل اسمك وبريدك الإلكتروني لتفعيل حسابك والوصول لجميع خدمات الوكالة.',
+        ph_full_name: 'الاسم الكامل',
+        ph_email: 'البريد الإلكتروني',
+        btn_activate_profile: 'دخول وتفعيل الملف',
+        ytab_assess: '1. التقييم والتدريب الذكي',
+        ytab_courses: '2. الدورات التدريبية',
+        ytab_jobs: '3. فرص العمل',
+        ytab_important: '4. نافذة "مهم" 🔥',
+        ytab_cv: '5. المؤهلات (CV)',
+        assess_title: '🤖 التقييم والتدريب الذكي',
+        lbl_current_skills: 'مهاراتك الحالية',
+        ph_current_skills: 'مثال: Excel و Word، أو Python، أو محاسبة ومبيعات...',
+        lbl_target_goal: 'الوظيفة التي تطمح لها',
+        ph_target_goal: 'مثال: محاسب، كاشير، محلل بيانات، مطور ذكاء اصطناعي...',
+        btn_run_assess: 'تحليل بالذكاء الاصطناعي وتحديد الخطة والدورات المناسبة',
+        lbl_recommended_track: 'الخطة التدريبية المقترحة لك:',
+        lbl_matching_courses: 'الدورات المناسبة من وكالتنا:',
+        cv_title: '📄 المؤهلات والسيرة الذاتية (CV)',
+        lbl_readiness: 'جاهزية العمل:',
+        lbl_verified_level: 'المستوى المهني المعتمد:',
+        lbl_verified_skills: 'المهارات والخبرات المؤكدة:',
+        lbl_cv_summary: 'الملخص المهني الموجه للشركات (CV Summary):',
+        cv_default_msg: 'أكمل خطوة التقييم والتدريب الذكي ليقوم الوكيل بصياغة سيرتك الذاتية ومؤهلاتك تلقائياً.',
+        courses_title: '📚 الدورات التدريبية المعتمدة في الوكالة',
+        jobs_title: '💼 فرص العمل واحتياجات الشركات المتاحة',
+        important_title: '🔥 نافذة "مهم" — الفرص والمؤتمرات والمسابقات',
+        ph_feed_interest: 'اكتب اهتماماتك هنا (مثلاً: الذكاء الاصطناعي، البرمجة، المحاسبة، مسابقات دبي...)',
+        btn_fetch_feed: 'جلب الفرص أونلاين الآن',
+        feed_default_msg: 'اكتب اهتماماتك واضغط "جلب الفرص أونلاين الآن" ليعرض لك الذكاء الاصطناعي أحدث المسابقات، المؤتمرات، وروابط البث المباشر المناسبة لمجالك.',
+        comp_portal_heading: '🏢 بوابة الشركات والمؤسسات والمحلات',
+        comp_login_title: 'دخول الشركات والمحلات المتعاقدة',
+        comp_login_sub: 'أدخل اسم المؤسسة ورمز الدخول المعتمد (للتجربة: DXB-2026).',
+        ph_comp_name: 'اسم الشركة أو المحل',
+        ph_comp_code: 'رمز الدخول',
+        btn_comp_login: 'دخول لبوابة المؤسسة',
+        welcome_company_prefix: 'مرحباً بكم:',
+        ctab_solver: '1. ما هي مشكلتك أو كيف ممكن أساعدك؟',
+        ctab_talent: '2. استقطاب الكفاءات السريعة',
+        ctab_deals: '3. غرفة الحلول للصفقات',
+        solver_title: '🧠 ما هي مشكلتك أو كيف ممكن أساعدك؟',
+        solver_sub: 'اشرح التحدي الإداري أو التقني أو التشغيلي الذي تواجهه، وسيقوم وكيل الذكاء الاصطناعي بتشخيصه واقتراح الحل والفريق المناسب.',
+        ph_problem_desc: 'اكتب تفاصيل المشكلة هنا...',
+        btn_submit_problem: 'تحليل المشكلة وبناء الحل',
+        talent_title: '⚡ استقطاب الكفاءات السريعة',
+        talent_sub: 'حدد المواصفات المطلوبة للموظف (مثلاً: كاشير يجيد Excel، محاسب، مبرمج...) ليتم ترشيح أفضل الشباب المؤهلين فوراً.',
+        ph_quick_talent: 'اكتب مواصفات الكفاءة المطلوبة...',
+        btn_submit_talent: 'مطابقة المرشحين وإرسال الطلب',
+        deals_room_title: '📑 غرفة الحلول للصفقات',
+        trainer_portal_heading: '👨‍🏫 بوابة المدربين وأصحاب الكورسات',
+        ttab_add: '1. إضافة دورة مهارية',
+        ttab_list: '2. الدورات المرفوعة والمسجلون',
+        add_course_title: '➕ إضافة دورة مهارية ورفع محتواها',
+        ph_trainer_email: 'البريد الإلكتروني للمدرب',
+        ph_course_title: 'عنوان الدورة التدريبية',
+        cat_ai: 'أتمتة وذكاء اصطناعي',
+        cat_cyber: 'أمن سيبراني',
+        cat_lang: 'لغات وتواصل',
+        cat_admin: 'تأهيل إداري (Excel / Office)',
+        cat_other: 'أخرى (إضافة تصنيف جديد للتدقيق)',
+        ph_custom_cat: 'اكتب اسم التصنيف الجديد...',
+        ph_course_price: 'رسوم الدورة (مثلاً: مجاني أو $35)',
+        lbl_course_upload: '📺 رابط القناة / المنصة أو رفع ملف/فيديو الدورة:',
+        ph_course_url: 'الصق رابط قناتك أو قائمة التشغيل (YouTube / Drive / Telegram)...',
+        lbl_choose_file: 'أو اختر ملف/فيديو من جهازك:',
+        btn_submit_course: 'رفع الدورة لاعتماد غرفة الإشراف الإداري',
+        trainer_courses_title: '📊 الدورات المرفوعة وعدد المسجلين',
+        admin_portal_heading: '🛡️ مركز القيادة والإشراف الإداري',
+        atab_supervision: '1. غرفة الإشراف الإداري',
+        atab_codes: '2. أكواد الشركات والمستخدمون',
+        atab_api: '3. إعدادات الـ API والفعاليات والتقارير',
+        sub_audit_deals: 'تدقيق الصفقات',
+        sub_audit_courses: 'تدقيق إضافة الدورات',
+        audit_deals_heading: '🔍 صفقات الشركات بانتظار تدقيق وتسعير الإدارة',
+        audit_courses_heading: '📚 الدورات المرفوعة بانتظار الموافقة والنشر',
+        gen_code_title: '🔑 توليد كود دخول جديد لشركة أو محل',
+        btn_gen_code: 'توليد وحفظ الكود',
+        registered_youth_title: '👥 الشباب المسجلون ومؤهلاتهم',
+        api_config_title: '⚙️ ربط مفتاح الذكاء الاصطناعي (Gemini API Key)',
+        btn_save_api: 'حفظ وتفعيل المفتاح',
+        publish_event_title: '📢 نشر فعالية أو مؤتمر في نافذة "مهم"',
+        ph_event_title: 'عنوان المؤتمر أو المسابقة',
+        ph_event_cat: 'المجال (مثلاً: ذكاء اصطناعي، محاسبة...)',
+        ph_event_time: 'الوقت (مثلاً: بث مباشر بعد ساعة)',
+        ph_event_link: 'رابط البث المباشر أو التسجيل',
+        btn_publish_event: 'نشر الفعالية للشباب',
+        market_report_title: '📊 تقرير ذكاء سوق العمل (Workforce Intelligence)',
+        btn_gen_report: 'توليد التقرير بالذكاء الاصطناعي',
+        report_default_msg: 'اضغط على "توليد التقرير" ليحلل الذكاء الاصطناعي بيانات المواهب وطلبات الشركات ويصدر التقرير التنفيذي...',
+        btn_logout: 'تسجيل خروج',
+        btn_close: 'إغلاق',
+        fee_label: 'الرسوم:',
+        open_course_link: 'فتح رابط الدورة / القناة ↗',
+        enrolled_done: '✓ مسجّل في الدورة',
+        join_course_btn: 'انضمام للدورة',
+        no_jobs_msg: 'لا توجد طلبات توظيف مفتوحة حالياً.',
+        no_deals_msg: 'لا توجد صفقات مسجلة لشركتكم حتى الآن.',
+        pending_admin_msg: 'بانتظار تدقيق وتسعير غرفة الإشراف الإداري',
+        diagnosis_lbl: 'التشخيص:',
+        candidates_lbl: 'المرشحون المقترحون من الوكالة:',
+        match_lbl: 'تطابق',
+        approved_price_lbl: 'التسعيرة المعتمدة:',
+        btn_accept_pay: 'موافقة ودفع',
+        btn_modify_plan: 'تعديل الخطة',
+        btn_reject_deal: 'رفض الصفقة',
+        btn_approve: 'موافقة',
+        btn_reject: 'رفض',
+        btn_approve_send: 'اعتماد وإرسال',
+        prompt_admin_pass: 'أدخل رمز موظفي الوكالة (ADMIN-2026):'
+      },
+      en: {
+        dir: 'ltr',
+        enter: 'Enter',
+        sim: 'Simulation',
+        welcome_refolda: 'Welcome to Refolda Agency',
+        welcome_sub: 'AI Ecosystem for Youth Empowerment & Enterprise Solutions',
+        api_warning: '⚠️ Notice: Add your GEMINI_API_KEY in the Admin Portal to activate AI & Live Search.',
+        my_account: 'My Account',
+        company_account: 'Company Account',
+        back_to_portals: 'Back to Portals',
+        home_screen: 'Home Screen',
+        choose_portal: 'Select a Portal to Enter the Ecosystem',
+        portal_youth: 'Youth Portal',
+        portal_youth_desc: 'Smart AI assessment & training, verified CV extraction, approved courses, job opportunities, and live "Important" feed.',
+        portal_company: 'Companies, Institutions & Shops Portal',
+        portal_company_desc: 'Submit operational challenges for AI diagnosis & team building, rapid talent acquisition, and solution deals room.',
+        portal_trainer: 'Trainers & Course Providers Portal',
+        portal_trainer_desc: 'Upload skill courses, link content channels or videos, and track enrolled learners.',
+        portal_admin: 'Agency Admin Portal',
+        portal_admin_desc: 'Administrative supervision room to audit deals & courses, manage company access codes, and AI settings.',
+        staff_only_badge: 'Agency Staff Only',
+        youth_portal_heading: '🎓 Youth Qualification & Employment Portal',
+        youth_auth_title: 'Sign In or Create a New Profile',
+        youth_auth_sub: 'Enter your full name and email address to activate your account and access all agency services.',
+        ph_full_name: 'Full Name',
+        ph_email: 'Email Address',
+        btn_activate_profile: 'Enter & Activate Profile',
+        ytab_assess: '1. Smart Assessment & Training',
+        ytab_courses: '2. Training Courses',
+        ytab_jobs: '3. Job Opportunities',
+        ytab_important: '4. "Important" Feed 🔥',
+        ytab_cv: '5. Qualifications (CV)',
+        assess_title: '🤖 Smart AI Assessment & Training',
+        lbl_current_skills: 'Your Current Skills',
+        ph_current_skills: 'Example: Excel & Word, Python, or Sales & Accounting...',
+        lbl_target_goal: 'Target Career or Job Role',
+        ph_target_goal: 'Example: Accountant, Cashier, Data Analyst, AI Developer...',
+        btn_run_assess: 'Analyze with AI & Generate Training Plan',
+        lbl_recommended_track: 'Recommended Training Track:',
+        lbl_matching_courses: 'Matching Courses from Our Agency:',
+        cv_title: '📄 Qualifications & Curriculum Vitae (CV)',
+        lbl_readiness: 'Work Readiness:',
+        lbl_verified_level: 'Verified Professional Level:',
+        lbl_verified_skills: 'Verified Skills & Expertise:',
+        lbl_cv_summary: 'Professional CV Summary for Companies:',
+        cv_default_msg: 'Complete the Smart AI Assessment step so the agent can automatically generate your professional CV and qualifications.',
+        courses_title: '📚 Agency Approved Training Courses',
+        jobs_title: '💼 Available Job Opportunities & Company Needs',
+        important_title: '🔥 "Important" Feed — Competitions, Live Conferences & Opportunities',
+        ph_feed_interest: 'Enter your interests (e.g., AI, Programming, Accounting, Dubai Challenges...)',
+        btn_fetch_feed: 'Fetch Live Opportunities Now',
+        feed_default_msg: 'Enter your interests and click "Fetch Live Opportunities Now" to get real-time competitions, live conferences, and streams.',
+        comp_portal_heading: '🏢 Companies, Institutions & Shops Portal',
+        comp_login_title: 'Partner Companies & Shops Login',
+        comp_login_sub: 'Enter your organization name and approved access code (Demo: DXB-2026).',
+        ph_comp_name: 'Company or Shop Name',
+        ph_comp_code: 'Access Code',
+        btn_comp_login: 'Enter Organization Portal',
+        welcome_company_prefix: 'Welcome:',
+        ctab_solver: '1. What is your problem or how can I help?',
+        ctab_talent: '2. Rapid Talent Acquisition',
+        ctab_deals: '3. Deals & Solutions Room',
+        solver_title: '🧠 What is your problem or how can I help?',
+        solver_sub: 'Describe your operational, administrative, or technical challenge, and the AI agent will diagnose it and build the right team/solution.',
+        ph_problem_desc: 'Describe your problem details here...',
+        btn_submit_problem: 'Diagnose Problem & Build Solution',
+        talent_title: '⚡ Rapid Talent Acquisition',
+        talent_sub: 'Specify the required employee skills (e.g., Cashier skilled in Excel, Accountant, Programmer...) to match top youth candidates immediately.',
+        ph_quick_talent: 'Enter required candidate qualifications...',
+        btn_submit_talent: 'Match Candidates & Submit Request',
+        deals_room_title: '📑 Deals & Solutions Room',
+        trainer_portal_heading: '👨‍🏫 Trainers & Course Providers Portal',
+        ttab_add: '1. Add Skill Course',
+        ttab_list: '2. Uploaded Courses & Enrollments',
+        add_course_title: '➕ Add Skill Course & Upload Content',
+        ph_trainer_email: 'Trainer Email Address',
+        ph_course_title: 'Course Title',
+        cat_ai: 'AI & Automation',
+        cat_cyber: 'Cybersecurity',
+        cat_lang: 'Languages & Communication',
+        cat_admin: 'Administrative Qualification (Excel / Office)',
+        cat_other: 'Other (Add New Category for Review)',
+        ph_custom_cat: 'Enter new category name...',
+        ph_course_price: 'Course Fee (e.g., Free or $35)',
+        lbl_course_upload: '📺 Channel / Platform Link or Upload Course File/Video:',
+        ph_course_url: 'Paste your channel or playlist link (YouTube / Drive / Telegram)...',
+        lbl_choose_file: 'Or select a file/video from your device:',
+        btn_submit_course: 'Submit Course for Admin Supervision Approval',
+        trainer_courses_title: '📊 Uploaded Courses & Student Count',
+        admin_portal_heading: '🛡️ Command & Administrative Supervision Center',
+        atab_supervision: '1. Administrative Supervision Room',
+        atab_codes: '2. Company Codes & Users',
+        atab_api: '3. API Settings, Events & Reports',
+        sub_audit_deals: 'Audit Deals',
+        sub_audit_courses: 'Audit Course Submissions',
+        audit_deals_heading: '🔍 Enterprise Deals Awaiting Admin Audit & Pricing',
+        audit_courses_heading: '📚 Submitted Courses Awaiting Approval & Publishing',
+        gen_code_title: '🔑 Generate New Access Code for a Company or Shop',
+        btn_gen_code: 'Generate & Save Code',
+        registered_youth_title: '👥 Registered Youth & Verified Qualifications',
+        api_config_title: '⚙️ Connect Gemini API Key',
+        btn_save_api: 'Save & Activate Key',
+        publish_event_title: '📢 Publish Event or Live Conference to "Important" Feed',
+        ph_event_title: 'Conference or Competition Title',
+        ph_event_cat: 'Field (e.g., AI, Accounting...)',
+        ph_event_time: 'Timing (e.g., Live stream in 1 hour)',
+        ph_event_link: 'Live Stream or Registration URL',
+        btn_publish_event: 'Publish Event to Youth',
+        market_report_title: '📊 Workforce Intelligence Report',
+        btn_gen_report: 'Generate AI Intelligence Report',
+        report_default_msg: 'Click "Generate AI Intelligence Report" to analyze talent data and market demand...',
+        btn_logout: 'Logout',
+        btn_close: 'Close',
+        fee_label: 'Fee:',
+        open_course_link: 'Open Course / Channel Link ↗',
+        enrolled_done: '✓ Enrolled',
+        join_course_btn: 'Enroll in Course',
+        no_jobs_msg: 'No open job requests at the moment.',
+        no_deals_msg: 'No deals registered for your company yet.',
+        pending_admin_msg: 'Awaiting Administrative Supervision Audit & Pricing',
+        diagnosis_lbl: 'AI Diagnosis:',
+        candidates_lbl: 'Agency Matched Candidates:',
+        match_lbl: 'Match',
+        approved_price_lbl: 'Approved Price:',
+        btn_accept_pay: 'Approve & Pay',
+        btn_modify_plan: 'Modify Plan',
+        btn_reject_deal: 'Reject Deal',
+        btn_approve: 'Approve',
+        btn_reject: 'Reject',
+        btn_approve_send: 'Approve & Send',
+        prompt_admin_pass: 'Enter Agency Staff Code (ADMIN-2026):'
+      },
+      ku: {
+        dir: 'rtl',
+        enter: 'چوونەژوورەوە',
+        sim: 'هاوشێوەکردن',
+        welcome_refolda: 'بەخێربێیت بۆ ئاژانسی ڕیفۆڵدا',
+        welcome_sub: 'سیستەمی زیرەکی دەستکرد بۆ پەرەپێدانی گەنجان و چارەسەری کۆمپانیاکان',
+        api_warning: '⚠️ ئاگاداری: کلیلی GEMINI_API_KEY لە بەشی بەڕێوەبەرایەتی زیاد بکە.',
+        my_account: 'هەژمارەکەم',
+        company_account: 'هەژماری کۆمپانیا',
+        back_to_portals: 'گەڕانەوە بۆ دەروازەکان',
+        home_screen: 'شاشەی سەرەکی',
+        choose_portal: 'دەروازەیەک هەڵبژێرە بۆ چوونەژوورەوە',
+        portal_youth: 'دەروازەی گەنجان',
+        portal_youth_desc: 'هەڵسەنگاندنی زیرەک، دروستکردنی CV، خولە ڕاهێنانەکان، هەلی کار، و پەنجەرەی "گرنگ".',
+        portal_company: 'دەروازەی کۆمپانیا و بازاڕەکان',
+        portal_company_desc: 'پێشکەشکردنی کێشەکان بۆ چارەسەرکردن، دۆزینەوەی کارمەندی لێهاتوو، و ژووری گرێبەستەکان.',
+        portal_trainer: 'دەروازەی ڕاهێنەران',
+        portal_trainer_desc: 'بڵاوکردنەوەی خولەکان و بەستنەوەی کەناڵ و ڤیدیۆکان.',
+        portal_admin: 'بەڕێوەبردنی ئاژانس',
+        portal_admin_desc: 'ژووری چاودێری کارگێڕی بۆ وردبینی گرێبەست و خولەکان و کۆدی کۆمپانیاکان.',
+        staff_only_badge: 'تەنها بۆ ستافی ئاژانس',
+        youth_portal_heading: '🎓 دەروازەی پەرەپێدان و دامەزراندنی گەنجان',
+        youth_auth_title: 'چوونەژوورەوە یان دروستکردنی هەژمار',
+        youth_auth_sub: 'ناو و ئیمەیڵەکەت بنووسە بۆ چالاککردنی هەژمارەکەت.',
+        ph_full_name: 'ناوی تەواو',
+        ph_email: 'ئیمەیڵ',
+        btn_activate_profile: 'چوونەژوورەوە و چالاککردن',
+        ytab_assess: '1. هەڵسەنگاندن و ڕاهێنانی زیرەک',
+        ytab_courses: '2. خولە ڕاهێنانەکان',
+        ytab_jobs: '3. هەلی کار',
+        ytab_important: '4. پەنجەرەی "گرنگ" 🔥',
+        ytab_cv: '5. بڕوانامە و CV',
+        assess_title: '🤖 هەڵسەنگاندن و ڕاهێنانی زیرەک',
+        lbl_current_skills: 'لێهاتووییەکانی ئێستات',
+        ph_current_skills: 'نموونە: Excel و Word، یان Python، یان ژمێریاری...',
+        lbl_target_goal: 'ئەو کارەی دەتەوێت',
+        ph_target_goal: 'نموونە: ژمێریار، کاشێر، شیکەرەوەی داتا...',
+        btn_run_assess: 'شیکردنەوە بە زیرەکی دەستکرد',
+        lbl_recommended_track: 'پلانی ڕاهێنانی پێشنیارکراو:',
+        lbl_matching_courses: 'خولە گونجاوەکان لە ئاژانسەکەمان:',
+        cv_title: '📄 بڕوانامە و CV',
+        lbl_readiness: 'ئامادەیی کار:',
+        lbl_verified_level: 'ئاستی پیشەیی:',
+        lbl_verified_skills: 'لێهاتووییە پەسەندکراوەکان:',
+        lbl_cv_summary: 'پوختەی CV بۆ کۆمپانیاکان:',
+        cv_default_msg: 'هەڵسەنگاندنی زیرەک تەواو بکە بۆ ئەوەی CVـیەکەت بە شێوەیەکی ئۆتۆماتیکی دروست بکرێت.',
+        courses_title: '📚 خولە ڕاهێنانە پەسەندکراوەکان',
+        jobs_title: '💼 هەلی کارە بەردەستەکان',
+        important_title: '🔥 پەنجەرەی "گرنگ" — کۆنفرانس و پێشبڕکێکان',
+        ph_feed_interest: 'ئارەزووەکانت بنووسە...',
+        btn_fetch_feed: 'هێنانی هەلەکان ئێستا',
+        feed_default_msg: 'ئارەزووەکانت بنووسە و کرتە لە هێنانی هەلەکان بکە.',
+        comp_portal_heading: '🏢 دەروازەی کۆمپانیا و دامەزراوەکان',
+        comp_login_title: 'چوونەژوورەوەی کۆمپانیاکان',
+        comp_login_sub: 'ناوی کۆمپانیا و کۆدی چوونەژوورەوە بنووسە (DXB-2026).',
+        ph_comp_name: 'ناوی کۆمپانیا یان بازاڕ',
+        ph_comp_code: 'کۆدی چوونەژوورەوە',
+        btn_comp_login: 'چوونەژوورەوە بۆ دەروازە',
+        welcome_company_prefix: 'بەخێربێن:',
+        ctab_solver: '1. کێشەکەت چییە یان چۆن یارمەتیت بدەم؟',
+        ctab_talent: '2. دۆزینەوەی خێرای کارمەند',
+        ctab_deals: '3. ژووری چارەسەر و گرێبەستەکان',
+        solver_title: '🧠 کێشەکەت چییە یان چۆن یارمەتیت بدەم؟',
+        solver_sub: 'کێشەکەت ڕوون بکەرەوە بۆ ئەوەی زیرەکی دەستکرد چارەسەر و تیمی گونجاو دیاری بکات.',
+        ph_problem_desc: 'وردەکاری کێشەکە لێرە بنووسە...',
+        btn_submit_problem: 'شیکردنەوەی کێشە و دروستکردنی چارەسەر',
+        talent_title: '⚡ دۆزینەوەی خێرای کارمەند',
+        talent_sub: 'تایبەتمەندی کارمەندی داواکراو بنووسە.',
+        ph_quick_talent: 'تایبەتمەندییەکان بنووسە...',
+        btn_submit_talent: 'ناردنی داواکاری',
+        deals_room_title: '📑 ژووری چارەسەر و گرێبەستەکان',
+        trainer_portal_heading: '👨‍🏫 دەروازەی ڕاهێنەران',
+        ttab_add: '1. زیادکردنی خول',
+        ttab_list: '2. خولە بڵاوکراوەکان',
+        add_course_title: '➕ زیادکردنی خولی ڕاهێنان',
+        ph_trainer_email: 'ئیمەیڵی ڕاهێنەر',
+        ph_course_title: 'ناونیشانی خول',
+        cat_ai: 'زیرەکی دەستکرد',
+        cat_cyber: 'ئاسایشی ئەلیکترۆنی',
+        cat_lang: 'زمان و پەیوەندی',
+        cat_admin: 'کارگێڕی (Excel / Office)',
+        cat_other: 'هی تر',
+        ph_custom_cat: 'ناوی پۆلی نوێ بنووسە...',
+        ph_course_price: 'نرخی خول',
+        lbl_course_upload: '📺 بەستەری کەناڵ یان بارکردنی فایل/ڤیدیۆ:',
+        ph_course_url: 'بەستەری کەناڵەکەت دابنێ...',
+        lbl_choose_file: 'یان فایلێک هەڵبژێرە:',
+        btn_submit_course: 'ناردنی خول بۆ پەسەندکردن',
+        trainer_courses_title: '📊 خولە بڵاوکراوەکان',
+        admin_portal_heading: '🛡️ ناوەندی چاودێری کارگێڕی',
+        atab_supervision: '1. ژووری چاودێری کارگێڕی',
+        atab_codes: '2. کۆدی کۆمپانیاکان و بەکارهێنەران',
+        atab_api: '3. ڕێکخستنی API و ڕاپۆرتەکان',
+        sub_audit_deals: 'وردبینی گرێبەستەکان',
+        sub_audit_courses: 'وردبینی زیادکردنی خولەکان',
+        audit_deals_heading: '🔍 گرێبەستە چاوەڕوانکراوەکان',
+        audit_courses_heading: '📚 خولە چاوەڕوانکراوەکان',
+        gen_code_title: '🔑 دروستکردنی کۆدی نوێ بۆ کۆمپانیا',
+        btn_gen_code: 'دروستکردنی کۆد',
+        registered_youth_title: '👥 گەنجە تۆمارکراوەکان',
+        api_config_title: '⚙️ بەستنەوەی کلیلی Gemini API',
+        btn_save_api: 'پاشەکەوتکردنی کلیل',
+        publish_event_title: '📢 بڵاوکردنەوەی چالاکی لە پەنجەرەی گرنگ',
+        ph_event_title: 'ناونیشانی کۆنفرانس',
+        ph_event_cat: 'بوار',
+        ph_event_time: 'کات',
+        ph_event_link: 'بەستەر',
+        btn_publish_event: 'بڵاوکردنەوە',
+        market_report_title: '📊 ڕاپۆرتی بازاڕی کار',
+        btn_gen_report: 'دروستکردنی ڕاپۆرت',
+        report_default_msg: 'کرتە لە دروستکردنی ڕاپۆرت بکە...',
+        btn_logout: 'چوونەدەرەوە',
+        btn_close: 'داخستن',
+        fee_label: 'نرخ:',
+        open_course_link: 'کردنەوەی بەستەری خول ↗',
+        enrolled_done: '✓ تۆمارکراویت',
+        join_course_btn: 'بەشداربوون لە خول',
+        no_jobs_msg: 'هیچ هەلی کارێک بەردەست نییە.',
+        no_deals_msg: 'هیچ گرێبەستێک تۆمار نەکراوە.',
+        pending_admin_msg: 'چاوەڕوانی وردبینی کارگێڕی',
+        diagnosis_lbl: 'دەستنیشانکردن:',
+        candidates_lbl: 'پاڵێوراوە پێشنیارکراوەکان:',
+        match_lbl: 'گونجان',
+        approved_price_lbl: 'نرخی پەسەندکراو:',
+        btn_accept_pay: 'پەسەندکردن و پارەدان',
+        btn_modify_plan: 'گۆڕینی پلان',
+        btn_reject_deal: 'ڕەتکردنەوە',
+        btn_approve: 'پەسەندکردن',
+        btn_reject: 'ڕەتکردنەوە',
+        btn_approve_send: 'پەسەندکردن و ناردن',
+        prompt_admin_pass: 'کۆدی ستافی ئاژانس بنووسە (ADMIN-2026):'
+      },
+      fr: {
+        dir: 'ltr',
+        enter: 'Entrer',
+        sim: 'Simulation',
+        welcome_refolda: "Bienvenue à l'Agence Refolda",
+        welcome_sub: "Écosystème IA pour l'Emploi des Jeunes et les Solutions d'Entreprise",
+        api_warning: '⚠️ Avis : Ajoutez votre clé GEMINI_API_KEY dans le portail Admin.',
+        my_account: 'Mon Compte',
+        company_account: 'Compte Entreprise',
+        back_to_portals: 'Retour aux Portails',
+        home_screen: "Écran d'Accueil",
+        choose_portal: 'Choisissez un Portail pour Entrer',
+        portal_youth: 'Portail Jeunesse',
+        portal_youth_desc: 'Évaluation IA, CV vérifié, formations certifiées, offres d’emploi et flux en direct.',
+        portal_company: 'Portail Entreprises & Commerces',
+        portal_company_desc: 'Diagnostic IA de problèmes, recrutement rapide de talents et salle des accords.',
+        portal_trainer: 'Portail Formateurs',
+        portal_trainer_desc: 'Publier des formations, lier vos chaînes/vidéos et suivre les inscrits.',
+        portal_admin: 'Administration',
+        portal_admin_desc: 'Supervision administrative des accords et cours, codes entreprises et paramètres IA.',
+        staff_only_badge: 'Personnel Uniquement',
+        youth_portal_heading: '🎓 Portail Jeunesse & Emploi',
+        youth_auth_title: 'Connexion ou Création de Profil',
+        youth_auth_sub: 'Entrez votre nom complet et votre e-mail pour activer votre compte.',
+        ph_full_name: 'Nom Complet',
+        ph_email: 'Adresse E-mail',
+        btn_activate_profile: 'Entrer et Activer le Profil',
+        ytab_assess: '1. Évaluation & Formation IA',
+        ytab_courses: '2. Formations',
+        ytab_jobs: "3. Offres d'Emploi",
+        ytab_important: '4. Flux "Important" 🔥',
+        ytab_cv: '5. Qualifications (CV)',
+        assess_title: '🤖 Évaluation & Formation Intelligente',
+        lbl_current_skills: 'Vos Compétences Actuelles',
+        ph_current_skills: 'Ex : Excel & Word, Python, Comptabilité...',
+        lbl_target_goal: 'Poste ou Domaine Visé',
+        ph_target_goal: 'Ex : Comptable, Caissier, Analyste de données...',
+        btn_run_assess: 'Analyser avec l’IA et Générer le Plan',
+        lbl_recommended_track: 'Parcours Recommandé :',
+        lbl_matching_courses: 'Formations Adaptées :',
+        cv_title: '📄 Qualifications et CV',
+        lbl_readiness: 'Disponibilité :',
+        lbl_verified_level: 'Niveau Professionnel Vérifié :',
+        lbl_verified_skills: 'Compétences Vérifiées :',
+        lbl_cv_summary: 'Résumé Professionnel (CV) :',
+        cv_default_msg: "Complétez l'évaluation IA pour générer automatiquement votre CV.",
+        courses_title: '📚 Formations Approuvées',
+        jobs_title: "💼 Offres d'Emploi Disponibles",
+        important_title: '🔥 Flux "Important" — Conférences & Compétitions',
+        ph_feed_interest: 'Vos centres d’intérêt (ex : IA, Programmation, Dubaï...)',
+        btn_fetch_feed: 'Actualiser les Opportunités',
+        feed_default_msg: 'Entrez vos intérêts et cliquez pour afficher les opportunités en direct.',
+        comp_portal_heading: '🏢 Portail Entreprises & Commerces',
+        comp_login_title: 'Connexion Entreprise Partenaire',
+        comp_login_sub: 'Entrez le nom et le code d’accès (Démo : DXB-2026).',
+        ph_comp_name: "Nom de l'Entreprise",
+        ph_comp_code: "Code d'Accès",
+        btn_comp_login: 'Accéder au Portail',
+        welcome_company_prefix: 'Bienvenue :',
+        ctab_solver: '1. Quel est votre problème ou comment vous aider ?',
+        ctab_talent: '2. Recrutement Rapide',
+        ctab_deals: '3. Salle des Solutions & Accords',
+        solver_title: '🧠 Quel est votre problème ou comment vous aider ?',
+        solver_sub: 'Décrivez votre défi opérationnel ou technique pour obtenir un diagnostic IA.',
+        ph_problem_desc: 'Décrivez votre problème ici...',
+        btn_submit_problem: 'Diagnostiquer et Créer la Solution',
+        talent_title: '⚡ Recrutement Rapide de Talents',
+        talent_sub: 'Indiquez le profil recherché pour trouver les meilleurs candidats.',
+        ph_quick_talent: 'Compétences requises...',
+        btn_submit_talent: 'Trouver des Candidats',
+        deals_room_title: '📑 Salle des Solutions & Accords',
+        trainer_portal_heading: '👨‍🏫 Portail Formateurs',
+        ttab_add: '1. Ajouter une Formation',
+        ttab_list: '2. Formations Publiées',
+        add_course_title: '➕ Ajouter une Formation et son Contenu',
+        ph_trainer_email: 'E-mail du Formateur',
+        ph_course_title: 'Titre de la Formation',
+        cat_ai: 'IA & Automatisation',
+        cat_cyber: 'Cybersécurité',
+        cat_lang: 'Langues & Communication',
+        cat_admin: 'Gestion & Bureautique (Excel / Office)',
+        cat_other: 'Autre',
+        ph_custom_cat: 'Nom de la catégorie...',
+        ph_course_price: 'Tarif (ex : Gratuit ou 35$)',
+        lbl_course_upload: '📺 Lien de Chaîne ou Fichier/Vidéo :',
+        ph_course_url: 'Collez votre lien YouTube / Drive...',
+        lbl_choose_file: 'Ou choisissez un fichier :',
+        btn_submit_course: 'Soumettre pour Approbation',
+        trainer_courses_title: '📊 Formations & Inscrits',
+        admin_portal_heading: '🛡️ Centre de Supervision Administrative',
+        atab_supervision: '1. Salle de Supervision',
+        atab_codes: '2. Codes Entreprises & Utilisateurs',
+        atab_api: '3. API, Événements & Rapports',
+        sub_audit_deals: 'Vérifier les Accords',
+        sub_audit_courses: 'Vérifier les Formations',
+        audit_deals_heading: '🔍 Accords en Attente de Validation',
+        audit_courses_heading: '📚 Formations en Attente de Validation',
+        gen_code_title: '🔑 Générer un Code Entreprise',
+        btn_gen_code: 'Générer le Code',
+        registered_youth_title: '👥 Jeunes Inscrits',
+        api_config_title: '⚙️ Clé API Gemini',
+        btn_save_api: 'Enregistrer la Clé',
+        publish_event_title: '📢 Publier un Événement',
+        ph_event_title: "Titre de l'événement",
+        ph_event_cat: 'Domaine',
+        ph_event_time: 'Horaire',
+        ph_event_link: 'Lien',
+        btn_publish_event: 'Publier',
+        market_report_title: '📊 Rapport Intelligence Marché',
+        btn_gen_report: 'Générer le Rapport IA',
+        report_default_msg: 'Cliquez pour générer le rapport analytique...',
+        btn_logout: 'Déconnexion',
+        btn_close: 'Fermer',
+        fee_label: 'Tarif :',
+        open_course_link: 'Ouvrir le Lien ↗',
+        enrolled_done: '✓ Inscrit',
+        join_course_btn: "S'inscrire",
+        no_jobs_msg: "Aucune offre d'emploi ouverte.",
+        no_deals_msg: 'Aucun accord enregistré.',
+        pending_admin_msg: 'En attente de supervision administrative',
+        diagnosis_lbl: 'Diagnostic :',
+        candidates_lbl: 'Candidats Recommandés :',
+        match_lbl: 'Compatibilité',
+        approved_price_lbl: 'Tarif Approuvé :',
+        btn_accept_pay: 'Accepter & Payer',
+        btn_modify_plan: 'Modifier',
+        btn_reject_deal: 'Refuser',
+        btn_approve: 'Approuver',
+        btn_reject: 'Refuser',
+        btn_approve_send: 'Valider & Envoyer',
+        prompt_admin_pass: 'Entrez le code administrateur (ADMIN-2026) :'
+      },
+      tr: {
+        dir: 'ltr',
+        enter: 'Giriş',
+        sim: 'Simülasyon',
+        welcome_refolda: "Refolda Ajansı'na Hoş Geldiniz",
+        welcome_sub: 'Gençlik Yetkinleştirme ve Kurumsal Çözümler Yapay Zeka Sistemi',
+        api_warning: '⚠️ Uyarı: Yönetim portalından GEMINI_API_KEY anahtarını ekleyin.',
+        my_account: 'Hesabım',
+        company_account: 'Şirket Hesabı',
+        back_to_portals: 'Portallara Dön',
+        home_screen: 'Ana Ekran',
+        choose_portal: 'Sisteme Giriş Portalını Seçin',
+        portal_youth: 'Gençlik Portalı',
+        portal_youth_desc: 'Akıllı YZ değerlendirmesi, doğrulanmış CV, onaylı kurslar, iş fırsatları ve canlı akış.',
+        portal_company: 'Şirketler ve İşletmeler Portalı',
+        portal_company_desc: 'Sorun teşhisi, hızlı yetenek kazanımı ve çözüm anlaşmaları odası.',
+        portal_trainer: 'Eğitmenler Portalı',
+        portal_trainer_desc: 'Beceri kursları yükleyin, kanal/video bağlantıları ekleyin ve öğrencileri takip edin.',
+        portal_admin: 'Ajans Yönetimi',
+        portal_admin_desc: 'Anlaşmaları ve kursları denetleme odası, şirket kodları ve YZ ayarları.',
+        staff_only_badge: 'Sadece Ajans Personeli',
+        youth_portal_heading: '🎓 Gençlik Yetkinleştirme ve İstihdam Portalı',
+        youth_auth_title: 'Giriş Yap veya Yeni Profil Oluştur',
+        youth_auth_sub: 'Hesabınızı etkinleştirmek için adınızı ve e-posta adresinizi girin.',
+        ph_full_name: 'Ad Soyad',
+        ph_email: 'E-posta Adresi',
+        btn_activate_profile: 'Giriş Yap ve Etkinleştir',
+        ytab_assess: '1. Akıllı Değerlendirme ve Eğitim',
+        ytab_courses: '2. Eğitim Kursları',
+        ytab_jobs: '3. İş Fırsatları',
+        ytab_important: '4. "Önemli" Akışı 🔥',
+        ytab_cv: '5. Nitelikler (CV)',
+        assess_title: '🤖 Akıllı YZ Değerlendirme ve Eğitim',
+        lbl_current_skills: 'Mevcut Becerileriniz',
+        ph_current_skills: 'Örn: Excel ve Word, Python, Muhasebe...',
+        lbl_target_goal: 'Hedeflediğiniz Pozisyon',
+        ph_target_goal: 'Örn: Muhasebeci, Kasiyer, Veri Analisti...',
+        btn_run_assess: 'YZ ile Analiz Et ve Plan Oluştur',
+        lbl_recommended_track: 'Önerilen Eğitim Yolu:',
+        lbl_matching_courses: 'Ajansımızdaki Uygun Kurslar:',
+        cv_title: '📄 Nitelikler ve Özgeçmiş (CV)',
+        lbl_readiness: 'İşe Hazırlık:',
+        lbl_verified_level: 'Onaylı Profesyonel Seviye:',
+        lbl_verified_skills: 'Onaylı Beceriler:',
+        lbl_cv_summary: 'Şirketler İçin Profesyonel CV Özeti:',
+        cv_default_msg: 'CV’nizin otomatik oluşturulması için Akıllı Değerlendirme adımını tamamlayın.',
+        courses_title: '📚 Onaylı Eğitim Kursları',
+        jobs_title: '💼 Açık İş Fırsatları',
+        important_title: '🔥 "Önemli" Akışı — Konferanslar ve Yarışmalar',
+        ph_feed_interest: 'İlgi alanlarınızı yazın (örn: Yapay Zeka, Yazılım, Dubai...)',
+        btn_fetch_feed: 'Canlı Fırsatları Getir',
+        feed_default_msg: 'İlgi alanlarınızı yazın ve canlı fırsatları görüntüleyin.',
+        comp_portal_heading: '🏢 Şirketler ve İşletmeler Portalı',
+        comp_login_title: 'Anlaşmalı Şirket Girişi',
+        comp_login_sub: 'Kurum adını ve erişim kodunu girin (Demo: DXB-2026).',
+        ph_comp_name: 'Şirket veya İşletme Adı',
+        ph_comp_code: 'Erişim Kodu',
+        btn_comp_login: 'Kurum Portalına Gir',
+        welcome_company_prefix: 'Hoş Geldiniz:',
+        ctab_solver: '1. Sorununuz nedir veya nasıl yardımcı olabilirim?',
+        ctab_talent: '2. Hızlı Yetenek Kazanımı',
+        ctab_deals: '3. Çözümler ve Anlaşmalar Odası',
+        solver_title: '🧠 Sorununuz nedir veya nasıl yardımcı olabilirim?',
+        solver_sub: 'Operasyonel veya teknik sorununuzu açıklayın, YZ teşhis edip çözüm ekibini kursun.',
+        ph_problem_desc: 'Sorun detaylarını buraya yazın...',
+        btn_submit_problem: 'Sorunu Analiz Et ve Çözüm Üret',
+        talent_title: '⚡ Hızlı Yetenek Kazanımı',
+        talent_sub: 'Aradığınız çalışan niteliklerini yazın.',
+        ph_quick_talent: 'Gerekli nitelikleri yazın...',
+        btn_submit_talent: 'Adayları Eşleştir',
+        deals_room_title: '📑 Çözümler ve Anlaşmalar Odası',
+        trainer_portal_heading: '👨‍🏫 Eğitmenler Portalı',
+        ttab_add: '1. Beceri Kursu Ekle',
+        ttab_list: '2. Yüklenen Kurslar ve Kayıtlar',
+        add_course_title: '➕ Beceri Kursu ve İçerik Ekle',
+        ph_trainer_email: 'Eğitmen E-posta Adresi',
+        ph_course_title: 'Kurs Başlığı',
+        cat_ai: 'Yapay Zeka ve Otomasyon',
+        cat_cyber: 'Siber Güvenlik',
+        cat_lang: 'Diller ve İletişim',
+        cat_admin: 'Yönetim ve Ofis (Excel / Office)',
+        cat_other: 'Diğer',
+        ph_custom_cat: 'Yeni kategori adı...',
+        ph_course_price: 'Kurs Ücreti (örn: Ücretsiz veya $35)',
+        lbl_course_upload: '📺 Kanal Bağlantısı veya Dosya/Video Yükle:',
+        ph_course_url: 'YouTube / Drive bağlantısını yapıştırın...',
+        lbl_choose_file: 'Veya cihazınızdan dosya seçin:',
+        btn_submit_course: 'Onay İçin Gönder',
+        trainer_courses_title: '📊 Yüklenen Kurslar',
+        admin_portal_heading: '🛡️ İdari Denetim ve Komuta Merkezi',
+        atab_supervision: '1. İdari Denetim Odası',
+        atab_codes: '2. Şirket Kodları ve Kullanıcılar',
+        atab_api: '3. API, Etkinlikler ve Raporlar',
+        sub_audit_deals: 'Anlaşmaları Denetle',
+        sub_audit_courses: 'Kurs Ekleme Denetimi',
+        audit_deals_heading: '🔍 Onay Bekleyen Şirket Anlaşmaları',
+        audit_courses_heading: '📚 Onay Bekleyen Kurslar',
+        gen_code_title: '🔑 Yeni Şirket Erişim Kodu Oluştur',
+        btn_gen_code: 'Kod Oluştur',
+        registered_youth_title: '👥 Kayıtlı Gençler',
+        api_config_title: '⚙️ Gemini API Anahtarı',
+        btn_save_api: 'Anahtarı Kaydet',
+        publish_event_title: '📢 Etkinlik Yayınla',
+        ph_event_title: 'Etkinlik Başlığı',
+        ph_event_cat: 'Alan',
+        ph_event_time: 'Zaman',
+        ph_event_link: 'Bağlantı',
+        btn_publish_event: 'Yayınla',
+        market_report_title: '📊 İşgücü İstihbarat Raporu',
+        btn_gen_report: 'YZ Raporu Oluştur',
+        report_default_msg: 'Rapor oluşturmak için tıklayın...',
+        btn_logout: 'Çıkış Yap',
+        btn_close: 'Kapat',
+        fee_label: 'Ücret:',
+        open_course_link: 'Bağlantıyı Aç ↗',
+        enrolled_done: '✓ Kayıtlı',
+        join_course_btn: 'Kursa Katıl',
+        no_jobs_msg: 'Şu anda açık iş talebi yok.',
+        no_deals_msg: 'Henüz kayıtlı anlaşma yok.',
+        pending_admin_msg: 'İdari denetim bekleniyor',
+        diagnosis_lbl: 'YZ Teşhisi:',
+        candidates_lbl: 'Önerilen Adaylar:',
+        match_lbl: 'Uyum',
+        approved_price_lbl: 'Onaylanan Fiyat:',
+        btn_accept_pay: 'Onayla ve Öde',
+        btn_modify_plan: 'Planı Düzenle',
+        btn_reject_deal: 'Reddet',
+        btn_approve: 'Onayla',
+        btn_reject: 'Reddet',
+        btn_approve_send: 'Onayla ve Gönder',
+        prompt_admin_pass: 'Ajans Personel Kodunu Girin (ADMIN-2026):'
+      }
+    };
+
+    function t(key) {
+      const dict = i18n[currentLang] || i18n.ar;
+      return dict[key] || i18n.ar[key] || key;
+    }
+
+    function changeLang(lang) {
+      currentLang = lang;
+      const cfg = i18n[lang] || i18n.ar;
+      document.getElementById('htmlRoot').setAttribute('dir', cfg.dir);
+      document.getElementById('htmlRoot').setAttribute('lang', lang);
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (cfg[key]) el.textContent = cfg[key];
+      });
+
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const key = el.getAttribute('data-i18n-ph');
+        if (cfg[key]) el.setAttribute('placeholder', cfg[key]);
+      });
+
+      renderDynamicLists();
+    }
+
+    function toggleSimulation() {
+      simulationMode = !simulationMode;
+      const check = document.getElementById('simCheck');
+      const card = document.getElementById('adminPortalCard');
+      if (simulationMode) {
+        check.textContent = '✓';
+        check.classList.add('bg-amber-400', 'text-black', 'border-amber-400');
+        card.classList.add('opacity-45');
+      } else {
+        check.textContent = '';
+        check.classList.remove('bg-amber-400', 'text-black', 'border-amber-400');
+        card.classList.remove('opacity-45');
+      }
+    }
+
+    function updateHeaderButtons(screenName) {
+      const isLanding = screenName === 'landing';
+      const isWelcome = screenName === 'welcome';
+      document.getElementById('landingTopControls').classList.toggle('hidden', !isLanding);
+      document.getElementById('innerTopControls').classList.toggle('hidden', isLanding || isWelcome);
+
+      const backBtn = document.getElementById('btnBackToHub');
+      if (screenName === 'hub') {
+        backBtn.textContent = t('home_screen');
+        backBtn.onclick = () => goScreen('landing');
+      } else {
+        backBtn.textContent = t('back_to_portals');
+        backBtn.onclick = () => goScreen('hub');
+      }
+
+      document.getElementById('btnYouthAccount').classList.toggle('hidden', !(screenName === 'youth' && currentYouth));
+      document.getElementById('btnCompanyAccount').classList.toggle('hidden', !(screenName === 'company' && currentCompany));
+    }
+
+    function goScreen(name) {
+      ['landing', 'welcome', 'hub', 'youth', 'company', 'trainer', 'admin'].forEach(s => {
+        const el = document.getElementById('screen-' + s);
+        el.classList.add('hidden');
+        el.classList.remove('anim-landing-exit', 'anim-welcome-in', 'anim-welcome-out', 'anim-hub-in');
+      });
+      const target = document.getElementById('screen-' + name);
+      target.classList.remove('hidden');
+      if (name === 'hub') target.classList.add('anim-hub-in');
+      updateHeaderButtons(name);
+      refreshState();
+    }
+
+    function enterPlatform() {
+      const landing = document.getElementById('screen-landing');
+      const welcome = document.getElementById('screen-welcome');
+      const progressFill = document.getElementById('welcomeProgressFill');
+
+      landing.classList.add('anim-landing-exit');
+
+      setTimeout(() => {
+        landing.classList.add('hidden');
+        landing.classList.remove('anim-landing-exit');
+
+        welcome.classList.remove('hidden');
+        welcome.classList.add('anim-welcome-in');
+        updateHeaderButtons('welcome');
+
+        progressFill.classList.remove('welcome-progress-bar');
+        void progressFill.offsetWidth;
+        progressFill.classList.add('welcome-progress-bar');
+
+        // بعد 4 ثوانٍ (4000ms) الانتقال بحركة عرض تقديمي إلى البوابات
+        setTimeout(() => {
+          welcome.classList.remove('anim-welcome-in');
+          welcome.classList.add('anim-welcome-out');
+          setTimeout(() => {
+            goScreen('hub');
+          }, 480);
+        }, 4000);
+      }, 420);
+    }
+
+    function openPortal(portal) {
+      if (portal === 'admin') {
+        if (simulationMode) return;
+        const pass = prompt(t('prompt_admin_pass'));
+        if (pass !== 'ADMIN-2026') return;
+      }
+      goScreen(portal);
+    }
+
+    async function refreshState() {
+      const res = await fetch('/api/state');
+      appState = await res.json();
+      document.getElementById('apiWarningBanner').classList.toggle('hidden', appState.has_api_key);
+      renderDynamicLists();
+    }
+
+    function renderDynamicLists() {
+      if (!appState) return;
+
+      const approvedCourses = appState.courses.filter(c => c.status === 'approved');
+      document.getElementById('youthCoursesContainer').innerHTML = approvedCourses.map(c => {
+        const isEnrolled = currentYouth && (currentYouth.enrolled_courses || []).includes(c.title);
+        return `
+          <div class="bg-zinc-950/90 border border-amber-500/25 rounded-xl p-4 flex flex-col justify-between gap-3">
+            <div>
+              <span class="text-[10px] bg-amber-500/15 text-amber-300 px-2.5 py-0.5 rounded-full font-bold">${c.category}</span>
+              <h5 class="font-bold text-sm text-white mt-2">${c.title}</h5>
+              <p class="text-xs text-zinc-400 mt-1">${t('fee_label')} <b class="text-amber-300">${c.price}</b></p>
+              ${c.resource_url ? `<a href="${c.resource_url}" target="_blank" class="inline-block text-[11px] text-amber-300 underline mt-1.5">${t('open_course_link')}</a>` : ''}
+            </div>
+            <button onclick="enrollCourse('${c.title.replace(/'/g, "\\'")}')" ${isEnrolled ? 'disabled' : ''} class="${isEnrolled ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'gold-btn'} w-full py-2 rounded-lg text-xs font-bold">
+              ${isEnrolled ? t('enrolled_done') : t('join_course_btn')}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('youthOpenJobsContainer').innerHTML = appState.deals.length ? appState.deals.map(d => `
+        <div class="bg-zinc-950/90 border border-amber-500/20 rounded-xl p-4 flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <b class="text-sm text-amber-300">${d.company_name}</b>
+            <p class="text-xs text-zinc-300 mt-0.5">${d.problem_description}</p>
+          </div>
+          <span class="text-[11px] bg-amber-500/15 border border-amber-400/30 text-amber-200 px-3 py-1 rounded-full">${d.solution_type || ''}</span>
+        </div>
+      `).join('') : `<p class="text-xs text-zinc-400">${t('no_jobs_msg')}</p>`;
+
+      if (currentCompany) {
+        const myDeals = appState.deals.filter(d => d.company_name === currentCompany.company_name);
+        document.getElementById('companyDealsList').innerHTML = myDeals.length ? myDeals.map(d => `
+          <div class="bg-zinc-950/90 border border-amber-500/30 rounded-2xl p-4 space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-amber-300">${d.solution_type || ''}</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300">
+                ${d.status === 'pending_admin' ? t('pending_admin_msg') : d.status}
+              </span>
+            </div>
+            <p class="text-xs text-zinc-300 leading-relaxed"><b>${t('diagnosis_lbl')}</b> ${d.ai_diagnosis}</p>
+            <div class="space-y-1.5">
+              <p class="text-xs font-bold text-amber-200">${t('candidates_lbl')}</p>
+              ${d.matched_candidates.map(m => `
+                <div class="bg-zinc-900 rounded-lg p-2.5 text-xs flex justify-between">
+                  <span><b>${m.name}</b> — ${m.role}</span>
+                  <span class="text-amber-300 font-bold">${t('match_lbl')} ${m.match_percent}%</span>
+                </div>
+              `).join('')}
+            </div>
+            ${d.status === 'approved_for_company' ? `
+              <div class="border-t border-amber-500/20 pt-3 flex flex-wrap justify-between items-center gap-2">
+                <div class="text-xs">${t('approved_price_lbl')} <b class="text-lg text-amber-300">${d.proposed_price}</b> <span class="text-zinc-400">(${d.admin_notes})</span></div>
+                <div class="flex gap-2">
+                  <button onclick="companyDealAction(${d.id}, 'accept_pay')" class="gold-btn px-3.5 py-1.5 rounded-lg text-xs">${t('btn_accept_pay')}</button>
+                  <button onclick="companyDealAction(${d.id}, 'modify')" class="bg-zinc-800 border border-amber-400/40 text-amber-200 px-3 py-1.5 rounded-lg text-xs font-bold">${t('btn_modify_plan')}</button>
+                  <button onclick="companyDealAction(${d.id}, 'reject')" class="bg-rose-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold">${t('btn_reject_deal')}</button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `).join('') : `<p class="text-xs text-zinc-400">${t('no_deals_msg')}</p>`;
+      }
+
+      document.getElementById('trainerCoursesList').innerHTML = appState.courses.map(c => `
+        <div class="bg-zinc-950/90 border border-amber-500/20 rounded-xl p-3.5 flex justify-between items-center">
+          <div>
+            <b class="text-white">${c.title}</b> <span class="text-amber-300">[${c.category}]</span>
+            <p class="text-[11px] text-zinc-400 mt-0.5">${t('fee_label')} ${c.price} | (${c.students_count})</p>
+            ${c.resource_url ? `<p class="text-[11px] text-amber-200/80 mt-0.5">${c.resource_url}</p>` : ''}
+          </div>
+          <span class="text-[10px] px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300">${c.status}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('adminDealsList').innerHTML = appState.deals.length ? appState.deals.map(d => `
+        <div class="bg-zinc-950/90 border border-amber-500/25 rounded-xl p-4 space-y-2.5 text-xs">
+          <div class="flex justify-between">
+            <b class="text-amber-300">${d.company_name}</b>
+            <span class="text-amber-200">${d.status}</span>
+          </div>
+          <p class="text-zinc-300">${d.problem_description}</p>
+          <p class="text-zinc-400"><b>${t('diagnosis_lbl')}</b> ${d.ai_diagnosis}</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <input id="price-${d.id}" type="text" value="${d.proposed_price}" class="bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1.5 w-24 text-xs" />
+            <input id="note-${d.id}" type="text" value="${d.admin_notes || 'Approved by Refolda Admin'}" class="bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1.5 flex-1 text-xs" />
+            <button onclick="adminApproveDeal(${d.id}, 'approve')" class="gold-btn px-3.5 py-1.5 rounded-lg text-xs">${t('btn_approve_send')}</button>
+          </div>
+        </div>
+      `).join('') : `<p class="text-xs text-zinc-400">${t('no_deals_msg')}</p>`;
+
+      document.getElementById('adminCoursesList').innerHTML = appState.courses.map(c => `
+        <div class="bg-zinc-950/90 border border-amber-500/25 rounded-xl p-3.5 flex justify-between items-center text-xs">
+          <div>
+            <b class="text-white">${c.title}</b> <span class="text-amber-300">[${c.category}]</span>
+            <p class="text-[11px] text-zinc-400">${c.trainer_email} — ${c.price}</p>
+            ${c.resource_url ? `<p class="text-[11px] text-amber-200/80">${c.resource_url}</p>` : ''}
+          </div>
+          ${c.status === 'pending_admin' ? `
+            <div class="flex gap-2">
+              <button onclick="adminApproveCourse(${c.id}, 'approve')" class="gold-btn px-3 py-1 rounded-lg">${t('btn_approve')}</button>
+              <button onclick="adminApproveCourse(${c.id}, 'reject')" class="bg-rose-600 text-white px-3 py-1 rounded-lg font-bold">${t('btn_reject')}</button>
+            </div>
+          ` : `<span class="text-amber-300 font-bold">${c.status}</span>`}
+        </div>
+      `).join('');
+
+      document.getElementById('adminCodesList').innerHTML = appState.company_codes.map(c => `
+        <div class="bg-zinc-950 rounded-lg p-2.5 flex justify-between text-xs border border-amber-500/15">
+          <span>${c.company_name}</span>
+          <code class="text-amber-300 font-bold">${c.access_code}</code>
+        </div>
+      `).join('');
+
+      document.getElementById('adminYouthList').innerHTML = appState.youth.map(y => `
+        <div class="bg-zinc-950 rounded-lg p-2.5 text-xs border border-amber-500/15">
+          <div class="flex justify-between"><b class="text-white">${y.name}</b><span class="text-amber-300">${y.skill_level}</span></div>
+          <p class="text-[11px] text-zinc-400 mt-0.5">${y.verified_skills.join(' • ')}</p>
+        </div>
+      `).join('');
+    }
+
+    function activateSideBtn(btn) {
+      if (!btn) return;
+      btn.parentElement.querySelectorAll('.side-nav-btn').forEach(b => {
+        b.classList.remove('active');
+        b.classList.add('text-zinc-300');
+      });
+      btn.classList.add('active');
+      btn.classList.remove('text-zinc-300');
+    }
+
+    function switchYouthTab(tab, btn) {
+      ['assess', 'courses', 'jobs', 'important', 'cv'].forEach(t => document.getElementById('youth-tab-' + t).classList.add('hidden'));
+      document.getElementById('youth-tab-' + tab).classList.remove('hidden');
+      activateSideBtn(btn);
+    }
+
+    function switchCompanyTab(tab, btn) {
+      ['solver', 'talent', 'deals'].forEach(t => document.getElementById('comp-tab-' + t).classList.add('hidden'));
+      document.getElementById('comp-tab-' + tab).classList.remove('hidden');
+      activateSideBtn(btn);
+    }
+
+    function switchTrainerTab(tab, btn) {
+      ['add', 'list'].forEach(t => document.getElementById('trainer-tab-' + t).classList.add('hidden'));
+      document.getElementById('trainer-tab-' + tab).classList.remove('hidden');
+      activateSideBtn(btn);
+    }
+
+    function switchAdminTab(tab, btn) {
+      ['supervision', 'codes', 'api'].forEach(t => document.getElementById('admin-tab-' + t).classList.add('hidden'));
+      document.getElementById('admin-tab-' + tab).classList.remove('hidden');
+      activateSideBtn(btn);
+    }
+
+    function switchSupervisionSub(sub) {
+      document.getElementById('sub-supervision-deals').classList.toggle('hidden', sub !== 'deals');
+      document.getElementById('sub-supervision-courses').classList.toggle('hidden', sub !== 'courses');
+      const bDeals = document.getElementById('btnSubDeals');
+      const bCourses = document.getElementById('btnSubCourses');
+      if (sub === 'deals') {
+        bDeals.className = 'gold-btn px-4 py-2 rounded-xl text-xs';
+        bCourses.className = 'bg-zinc-900 border border-amber-500/30 text-amber-200 px-4 py-2 rounded-xl text-xs font-bold';
+      } else {
+        bCourses.className = 'gold-btn px-4 py-2 rounded-xl text-xs';
+        bDeals.className = 'bg-zinc-900 border border-amber-500/30 text-amber-200 px-4 py-2 rounded-xl text-xs font-bold';
+      }
+    }
+
+    async function registerYouth() {
+      const name = document.getElementById('youthNameInput').value;
+      const email = document.getElementById('youthEmailInput').value;
+      if (!name || !email) return;
+      const res = await fetch('/api/youth/register', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ name, email })
+      });
+      const data = await res.json();
+      currentYouth = data.youth;
+      document.getElementById('youthAuthBox').classList.add('hidden');
+      document.getElementById('youthWorkspace').classList.remove('hidden');
+      updateHeaderButtons('youth');
+      updateCvUI(currentYouth);
+      refreshState();
+    }
+
+    function updateCvUI(y) {
+      document.getElementById('cvFullName').textContent = y.name;
+      document.getElementById('cvSkillLevel').textContent = y.skill_level;
+      document.getElementById('cvConfidence').textContent = (y.confidence_score || 0) + '%';
+      document.getElementById('cvSummaryText').textContent = y.passport_summary || t('cv_default_msg');
+      document.getElementById('cvSkillsTags').innerHTML = (y.verified_skills || []).map(s =>
+        `<span class="text-xs bg-amber-500/15 border border-amber-400/40 text-amber-200 px-3 py-1 rounded-lg font-bold">${s}</span>`
+      ).join('');
+    }
+
+    async function runYouthAssessment() {
+      if (!currentYouth) return;
+      const btn = document.getElementById('btnRunAssess');
+      btn.textContent = '...';
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/youth/assess', {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            email: currentYouth.email,
+            current_skills: document.getElementById('assessCurrentSkills').value,
+            target_goal: document.getElementById('assessTargetGoal').value,
+            lang: currentLang
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail);
+        currentYouth = data.youth;
+        updateCvUI(currentYouth);
+        document.getElementById('assessmentPlanBox').classList.remove('hidden');
+        document.getElementById('planTrackText').textContent = currentYouth.recommended_track;
+        document.getElementById('planCoursesList').innerHTML = (currentYouth.recommended_courses || []).map(c => `<li>${c}</li>`).join('');
+        refreshState();
+      } catch (e) {
+        alert(e.message);
+      } finally {
+        btn.textContent = t('btn_run_assess');
+        btn.disabled = false;
+      }
+    }
+
+    async function enrollCourse(courseTitle) {
+      if (!currentYouth) return;
+      const res = await fetch('/api/youth/enroll', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ email: currentYouth.email, course_title: courseTitle })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        currentYouth = data.youth;
+        refreshState();
+      }
+    }
+
+    async function fetchLiveFeed() {
+      const btn = document.getElementById('btnFetchFeed');
+      btn.textContent = '...';
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/youth/live-feed', {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            interest: document.getElementById('feedInterestInput').value || 'AI & Tech Opportunities',
+            lang: currentLang
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail);
+        document.getElementById('liveFeedResult').textContent = data.feed_markdown;
+      } catch (e) {
+        alert(e.message);
+      } finally {
+        btn.textContent = t('btn_fetch_feed');
+        btn.disabled = false;
+      }
+    }
+
+    async function loginCompany() {
+      const res = await fetch('/api/company/login', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          company_name: document.getElementById('compNameInput').value,
+          access_code: document.getElementById('compCodeInput').value
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) return alert(data.detail);
+      currentCompany = data;
+      document.getElementById('companyLoginBox').classList.add('hidden');
+      document.getElementById('activeCompanyTitle').textContent = data.company_name;
+      document.getElementById('companyWorkspace').classList.remove('hidden');
+      updateHeaderButtons('company');
+      refreshState();
+    }
+
+    async function submitCompanyProblem(type) {
+      if (!currentCompany) return;
+      const desc = type === 'problem_solver' ? document.getElementById('problemDescInput').value : document.getElementById('quickTalentInput').value;
+      if (!desc.trim()) return;
+      const btn = type === 'problem_solver' ? document.getElementById('btnSubmitProblem') : document.getElementById('btnSubmitTalent');
+      btn.disabled = true;
+      btn.textContent = '...';
+      try {
+        const res = await fetch('/api/company/submit-problem', {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            company_name: currentCompany.company_name,
+            request_type: type,
+            description: desc,
+            lang: currentLang
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail);
+        const fb = document.getElementById('problemSubmitFeedback');
+        fb.classList.remove('hidden');
+        fb.innerHTML = `<b>✅ ${t('pending_admin_msg')}</b><br>${data.analysis.ai_diagnosis}`;
+        refreshState();
+      } catch (e) {
+        alert(e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = type === 'problem_solver' ? t('btn_submit_problem') : t('btn_submit_talent');
+      }
+    }
+
+    async function companyDealAction(dealId, action) {
+      const feedback = action === 'modify' ? prompt('...') : '';
+      await fetch('/api/company/deal-action', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ deal_id: dealId, action, feedback })
+      });
+      refreshState();
+    }
+
+    function toggleCustomCat(val) {
+      document.getElementById('courseCustomCatInput').classList.toggle('hidden', val !== 'أخرى');
+    }
+
+    function handleCourseFileSelect(input) {
+      if (input.files && input.files[0]) {
+        selectedCourseFileName = input.files[0].name;
+      }
+    }
+
+    async function addTrainerCourse() {
+      const urlVal = document.getElementById('courseUrlInput').value.trim();
+      const resourceCombined = [urlVal, selectedCourseFileName].filter(Boolean).join(' | ');
+      await fetch('/api/trainer/add-course', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          trainer_email: document.getElementById('trainerEmailInput').value,
+          title: document.getElementById('courseTitleInput').value,
+          category: document.getElementById('courseCategorySelect').value,
+          custom_category: document.getElementById('courseCustomCatInput').value,
+          price: document.getElementById('coursePriceInput').value,
+          resource_url: resourceCombined
+        })
+      });
+      selectedCourseFileName = "";
+      refreshState();
+    }
+
+    async function generateCompanyCode() {
+      const name = document.getElementById('newCompanyCodeName').value;
+      if (!name) return;
+      const res = await fetch('/api/admin/generate-code', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ company_name: name })
+      });
+      const data = await res.json();
+      alert(`${data.company_name}: ${data.access_code}`);
+      refreshState();
+    }
+
+    async function adminApproveDeal(dealId, decision) {
+      await fetch('/api/admin/approve-deal', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          deal_id: dealId,
+          final_price: document.getElementById('price-' + dealId).value,
+          admin_notes: document.getElementById('note-' + dealId).value,
+          decision
+        })
+      });
+      refreshState();
+    }
+
+    async function adminApproveCourse(courseId, decision) {
+      await fetch('/api/admin/approve-course', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ course_id: courseId, decision })
+      });
+      refreshState();
+    }
+
+    async function addAgencyEvent() {
+      await fetch('/api/admin/add-event', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          title: document.getElementById('eventTitleInput').value,
+          category: document.getElementById('eventCatInput').value,
+          event_time: document.getElementById('eventTimeInput').value,
+          link_url: document.getElementById('eventLinkInput').value
+        })
+      });
+      refreshState();
+    }
+
+    async function saveApiKey() {
+      const key = document.getElementById('apiKeyInput').value;
+      const res = await fetch('/api/config/apikey', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ api_key: key })
+      });
+      const data = await res.json();
+      if (!res.ok) return alert(data.detail);
+      refreshState();
+    }
+
+    async function generateMarketReport() {
+      const btn = document.getElementById('btnGenReport');
+      btn.disabled = true;
+      btn.textContent = '...';
+      try {
+        const res = await fetch('/api/admin/workforce-report', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ lang: currentLang })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail);
+        document.getElementById('marketReportOutput').textContent = data.report;
+      } catch (e) {
+        alert(e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = t('btn_gen_report');
+      }
+    }
+
+    function openAccountModal(type) {
+      const modal = document.getElementById('accountModal');
+      const title = document.getElementById('modalAccountTitle');
+      const body = document.getElementById('modalAccountBody');
+      const logoutBtn = document.getElementById('btnLogoutAccount');
+
+      if (type === 'youth' && currentYouth) {
+        title.textContent = '👤 ' + t('my_account');
+        const coursesHtml = (currentYouth.enrolled_courses || []).length
+          ? currentYouth.enrolled_courses.map(c => `<li class="text-amber-300">• ${c}</li>`).join('')
+          : `<li class="text-zinc-400">-</li>`;
+        body.innerHTML = `
+          <p><b>${t('ph_full_name')}:</b> ${currentYouth.name}</p>
+          <p><b>${t('ph_email')}:</b> ${currentYouth.email}</p>
+          <p><b>${t('lbl_verified_level')}</b> <span class="text-amber-300">${currentYouth.skill_level}</span></p>
+          <div>
+            <b>${t('ytab_courses')}:</b>
+            <ul class="mt-1 space-y-1">${coursesHtml}</ul>
+          </div>
+        `;
+        logoutBtn.onclick = () => {
+          currentYouth = null;
+          document.getElementById('youthAuthBox').classList.remove('hidden');
+          document.getElementById('youthWorkspace').classList.add('hidden');
+          updateHeaderButtons('youth');
+          closeAccountModal();
+        };
+      } else if (type === 'company' && currentCompany) {
+        title.textContent = '🏢 ' + t('company_account');
+        const myDeals = (appState?.deals || []).filter(d => d.company_name === currentCompany.company_name);
+        body.innerHTML = `
+          <p><b>${t('ph_comp_name')}:</b> ${currentCompany.company_name}</p>
+          <p><b>${t('ph_comp_code')}:</b> <code class="text-amber-300 font-bold">${currentCompany.access_code}</code></p>
+          <p><b>${t('ctab_deals')}:</b> ${myDeals.length}</p>
+        `;
+        logoutBtn.onclick = () => {
+          currentCompany = null;
+          document.getElementById('companyLoginBox').classList.remove('hidden');
+          document.getElementById('companyWorkspace').classList.add('hidden');
+          updateHeaderButtons('company');
+          closeAccountModal();
+        };
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeAccountModal() {
+      document.getElementById('accountModal').classList.add('hidden');
+    }
+
+    refreshState();
+  </script>
+</body>
+</html>
