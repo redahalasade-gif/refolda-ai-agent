@@ -1478,7 +1478,6 @@
         void progressFill.offsetWidth;
         progressFill.classList.add('welcome-progress-bar');
 
-        // بعد 4 ثوانٍ (4000ms) الانتقال بحركة عرض تقديمي إلى البوابات
         setTimeout(() => {
           welcome.classList.remove('anim-welcome-in');
           welcome.classList.add('anim-welcome-out');
@@ -1890,16 +1889,34 @@
     }
 
     async function addAgencyEvent() {
-      await fetch('/api/admin/add-event', {
+      const titleEl = document.getElementById('eventTitleInput');
+      const catEl = document.getElementById('eventCatInput');
+      const timeEl = document.getElementById('eventTimeInput');
+      const linkEl = document.getElementById('eventLinkInput');
+
+      if (!titleEl.value.trim()) {
+        alert('يرجى كتابة عنوان الفعالية أولاً');
+        return;
+      }
+
+      const res = await fetch('/api/admin/add-event', {
         method: 'POST', headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
-          title: document.getElementById('eventTitleInput').value,
-          category: document.getElementById('eventCatInput').value,
-          event_time: document.getElementById('eventTimeInput').value,
-          link_url: document.getElementById('eventLinkInput').value
+          title: titleEl.value,
+          category: catEl.value || 'عام',
+          event_time: timeEl.value || 'قريباً',
+          link_url: linkEl.value || 'https://refolda-ai-agent-production.up.railway.app'
         })
       });
-      refreshState();
+
+      if (res.ok) {
+        titleEl.value = '';
+        catEl.value = '';
+        timeEl.value = '';
+        linkEl.value = '';
+        alert('✅ تم نشر الفعالية بنجاح! ستظهر الآن للشباب في نافذة "مهم".');
+        refreshState();
+      }
     }
 
     async function saveApiKey() {
