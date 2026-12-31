@@ -207,7 +207,6 @@ def get_gemini_client():
     return genai.Client(api_key=api_key)
 
 
-
 class ApiKeyPayload(BaseModel):
     api_key: str
 
@@ -370,16 +369,16 @@ async def youth_assess(payload: YouthAssessPayload):
     You are the Smart Assessment & Training AI Agent in Refolda Agency (YOUTH AI AGENT OS).
     Respond strictly in this language: {target_lang}.
     Analyze the youth profile based on their inputs:
-    - Current skills: {payload.current_skills}
-    - Target career goal: {payload.target_goal}
-    - Available approved courses in the agency: {json.dumps(approved_courses, ensure_ascii=False)}
+- Current skills: {payload.current_skills}
+- Target career goal: {payload.target_goal}
+- Available approved courses in the agency: {json.dumps(approved_courses, ensure_ascii=False)}
 
     Tasks:
-    1. Determine their accurate professional level (skill_level).
-    2. Extract 3 to 5 verified skills (verified_skills).
-    3. Define a recommended training track (recommended_track) and select matching courses from the agency's available courses (recommended_courses).
-    4. Write a professional CV summary paragraph for companies (passport_summary).
-    5. Provide a confidence score between 88 and 99 (confidence_score).
+1. Determine their accurate professional level (skill_level).
+2. Extract 3 to 5 verified skills (verified_skills).
+3. Define a recommended training track (recommended_track) and select matching courses from the agency's available courses (recommended_courses).
+4. Write a professional CV summary paragraph for companies (passport_summary).
+5. Provide a confidence score between 88 and 99 (confidence_score).
 
     Return ONLY valid JSON with these exact keys:
     {{
@@ -456,17 +455,23 @@ async def youth_live_feed(payload: LiveFeedPayload):
 
     First: Review these agency events and conferences:
     {json.dumps(events, ensure_ascii=False)}
-    Include only the ones matching the user's interests at the top, with their live timing and URL.
+    Include the matching ones (and any important agency events) clearly at the top, with their live timing and URL.
 
-    Second: Use Google Search right now to find 3 real, active online opportunities matching ({payload.interest}) in Iraq, MENA, and globally (AI competitions, free scholarships, live streams, or hackathons) with links and how to join.
+    Second: Provide 3 real, active online opportunities matching ({payload.interest}) in Iraq, MENA, and globally (AI competitions, free scholarships, live streams, or hackathons) with links and how to join.
 
     Format the response cleanly and clearly in {target_lang}.
     """
-    response = client.models.generate_content(
-        model="gemini-3.1-flash-lite",
-        contents=prompt,
-        config=types.GenerateContentConfig(tools=[{"google_search": {}}])
-    )
+    try:
+        response = client.models.generate_content(
+            model="gemini-3.1-flash-lite",
+            contents=prompt,
+            config=types.GenerateContentConfig(tools=[{"google_search": {}}])
+        )
+    except Exception:
+        response = client.models.generate_content(
+            model="gemini-3.1-flash-lite",
+            contents=prompt
+        )
     return {"status": "ok", "feed_markdown": response.text}
 
 
@@ -504,11 +509,11 @@ async def company_submit_problem(payload: CompanyProblemPayload):
     {json.dumps(youth_list, ensure_ascii=False)}
 
     Tasks:
-    1. Diagnose the root operational or technical problem (ai_diagnosis).
-    2. Define the optimal solution model (solution_type).
-    3. Match 1 to 3 best candidates from the talent pool with role, match_percent, and reason.
-    4. Estimate KPIs (time_saved_minutes, cost_reduction_percent, confidence_score).
-    5. Propose a fair initial price in USD (e.g. "$450").
+1. Diagnose the root operational or technical problem (ai_diagnosis).
+2. Define the optimal solution model (solution_type).
+3. Match 1 to 3 best candidates from the talent pool with role, match_percent, and reason.
+4. Estimate KPIs (time_saved_minutes, cost_reduction_percent, confidence_score).
+5. Propose a fair initial price in USD (e.g. "$450").
 
     Return ONLY valid JSON with these exact keys:
     {{
@@ -660,9 +665,9 @@ async def admin_workforce_report(payload: Optional[ReportPayload] = None):
     Based on current youth talent data: {json.dumps(youth_rows, ensure_ascii=False)}
     And enterprise problem requests: {json.dumps(deals_rows, ensure_ascii=False)}
     Generate an executive summary for (Workforce Intelligence Report 2026-2027) covering:
-    1. Most demanded skills by enterprises and local businesses.
-    2. Detected market skill gaps.
-    3. Recommended training tracks to launch immediately.
+1. Most demanded skills by enterprises and local businesses.
+2. Detected market skill gaps.
+3. Recommended training tracks to launch immediately.
     Write clearly and concisely in {target_lang}.
     """
     response = client.models.generate_content(
